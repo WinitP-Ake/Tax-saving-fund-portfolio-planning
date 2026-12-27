@@ -3,22 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ThaiESG, RMF &amp; SSF Optimizer v3 (19 หมวดกองทุนลดหย่อนภาษี)</title>
+  <title>ThaiESG, RMF &amp; SSF Portfolio Optimizer v3.2 (32 Granular Classes)</title>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#f1f5f9;--card:#fff;--alt:#f8fafc;--bd:#e2e8f0;--bds:#cbd5e1;--ink:#0f172a;--sub:#334155;--mut:#64748b;--esg:#0f766e;--esg-s:#ccfbf1;--rmf:#1d4ed8;--rmf-s:#dbeafe;--ssf:#6d28d9;--ssf-s:#ede9fe;--acc:#d97706;--acc-s:#fef3c7;--err:#b91c1c;--err-s:#fee2e2;--ok:#047857;--ok-s:#d1fae5}
     *{box-sizing:border-box}
-    body{margin:0;font-family:"IBM Plex Sans Thai",-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5}
+    body{margin:0;font-family:"IBM Plex Sans Thai",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;line-height:1.5}
     header{background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%);color:#fff;padding:16px 0}
     .wrap{max-width:1380px;margin:0 auto;padding:0 16px}
     .hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
     .hdr h1{margin:0;font-size:20px;font-weight:700}.hdr p{margin:2px 0 0;color:#cbd5e1;font-size:12px}
+    .hdr-right{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .lang-sw{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:2px}
+    .lang-sw button{border:none;background:none;color:#e2e8f0;padding:4px 10px;border-radius:99px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+    .lang-sw button.active{background:#fff;color:#0f172a}
     .toolbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
     .tbtn{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);color:#fff;padding:5px 10px;border-radius:8px;font-family:inherit;font-size:12px;cursor:pointer}
     .tbtn:hover{background:rgba(255,255,255,.24)}
     .pill{background:rgba(254,243,199,.16);border:1px solid rgba(251,191,36,.45);color:#fde68a;padding:5px 11px;border-radius:99px;font-size:12px}
     .grid{display:grid;grid-template-columns:1fr;gap:16px;padding:16px 0 40px;align-items:start}
-    @media(min-width:1080px){.grid{grid-template-columns:435px minmax(0,1fr)}}
+    @media(min-width:1080px){.grid{grid-template-columns:445px minmax(0,1fr)}}
     .stack{display:flex;flex-direction:column;gap:14px}
     .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:15px 17px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
     .title{margin:0 0 3px;font-size:14.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -45,11 +49,11 @@
     .goal-row{display:none;align-items:center;gap:10px;background:var(--acc-s);border:1px solid #fcd34d;padding:7px 11px;border-radius:8px;margin-bottom:10px;font-size:12px;font-weight:600;color:#92400e;flex-wrap:wrap}
     .cwrap{position:relative;background:var(--alt);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:12px}
     svg#efSvg{width:100%;height:330px;display:block}
-    .tt{position:absolute;pointer-events:none;background:rgba(15,23,42,.94);color:#fff;padding:7px 10px;border-radius:8px;font-size:11.5px;line-height:1.4;display:none;z-index:10;max-width:260px}
+    .tt{position:absolute;pointer-events:none;background:rgba(15,23,42,.94);color:#fff;padding:7px 10px;border-radius:8px;font-size:11.5px;line-height:1.4;display:none;z-index:10;max-width:265px}
     .cat-box{border:1px solid var(--bd);border-radius:10px;margin-bottom:9px;background:#fff;overflow:hidden}
     .cat-hdr{display:grid;grid-template-columns:minmax(150px,1.2fr) 1fr 56px 26px;align-items:center;gap:8px;padding:8px 10px;background:var(--alt);font-weight:700;font-size:12.5px}
     .cat-body{padding:4px 10px 8px;border-top:1px solid var(--bd)}
-    .arow{display:grid;grid-template-columns:20px 24px minmax(128px,1.1fr) 1fr 54px 76px;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--bd);font-size:12px}
+    .arow{display:grid;grid-template-columns:20px 24px minmax(140px,1.2fr) 1fr 54px 78px;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--bd);font-size:12px}
     .arow:last-child{border-bottom:none}
     .pin-btn{border:1px solid var(--bd);background:#fff;border-radius:5px;padding:2px 4px;font-size:11px;cursor:pointer;line-height:1}
     .pin-btn.pinned{background:var(--acc-s);border-color:#f59e0b}
@@ -59,7 +63,8 @@
     .b-esg{background:var(--esg-s);color:var(--esg)}.b-rmf{background:var(--rmf-s);color:var(--rmf)}.b-ssf{background:var(--ssf-s);color:var(--ssf)}.b-ok{background:var(--ok-s);color:var(--ok)}.b-err{background:var(--err-s);color:var(--err)}
     table{width:100%;border-collapse:collapse;font-size:12px}
     th,td{padding:6px 5px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
-    th{color:var(--mut);font-size:11px;font-weight:600;background:var(--alt)}
+    th{color:var(--mut);font-size:11px;font-weight:600;background:var(--alt);position:sticky;top:0;z-index:2}
+    .ex-cat-row td{background:#f1f5f9;font-weight:700;font-size:11px;color:var(--sub);padding:4px 6px}
     .num{text-align:right;font-variant-numeric:tabular-nums}
     .tot td{font-weight:700;background:var(--alt);border-top:2px solid var(--bds)}
     .note{margin-top:9px;padding:8px 11px;border-radius:8px;background:var(--acc-s);color:#92400e;font-size:12px}
@@ -68,8 +73,8 @@
     details summary{cursor:pointer;font-weight:700;font-size:13px;list-style:none;display:flex;justify-content:space-between;align-items:center}
     details summary::-webkit-details-marker{display:none}
     .sm-in{width:54px!important;padding:3px 4px!important;text-align:right;font-size:11.5px!important}
-    .ex-tbl input{width:84px;padding:4px 5px;text-align:right;font-size:11.5px}
-    .scroll-y{max-height:320px;overflow-y:auto;border:1px solid var(--bd);border-radius:8px}
+    .ex-tbl input{width:82px;padding:4px 5px;text-align:right;font-size:11.5px}
+    .scroll-y{max-height:360px;overflow-y:auto;border:1px solid var(--bd);border-radius:8px}
   </style>
 </head>
 <body>
@@ -77,18 +82,24 @@
   <div class="wrap">
     <div class="hdr">
       <div>
-        <h1>ThaiESG, RMF &amp; SSF Optimizer v3 (เฉพาะกองทุนลดหย่อนภาษี 19 หมวดสินทรัพย์)</h1>
-        <p>ปรับสัดส่วนข้ามหมวดอิสระ · เลือกข้อมูลย้อนหลัง 1Y/3Y/5Y/10Y · สับเปลี่ยน SSF/PVD เดิม · แยกผลตอบแทนสุทธิ &amp; เตือน Rebalance 5/25 Rule</p>
+        <h1 id="t_appTitle">ThaiESG, RMF &amp; SSF Optimizer v3.2 (32 หมวดย่อยกองทุนลดหย่อนภาษี)</h1>
+        <p id="t_appSub">แยกหุ้นรายประเทศละเอียดสุด (จีน A/H/All, อินเดีย, เวียดนาม, เกาหลี, อาเซียน ฯลฯ) · สับเปลี่ยน SSF/PVD เดิม · 1Y/3Y/5Y/10Y &amp; 5/25 Rule</p>
       </div>
-      <div class="pill">⏰ ซื้อวันสุดท้ายปีภาษี 2569: พุธที่ 30 ธ.ค. 2569 (ก่อน Cut-off 15:30 น.)</div>
+      <div class="hdr-right">
+        <div class="pill" id="t_deadline">⏰ ซื้อวันสุดท้ายปีภาษี 2569: พุธที่ 30 ธ.ค. 2569 (ก่อน Cut-off 15:30 น.)</div>
+        <div class="lang-sw">
+          <button type="button" class="active" data-lg="th" onclick="setLang('th')">🇹🇭 TH</button>
+          <button type="button" data-lg="en" onclick="setLang('en')">🇬🇧 EN</button>
+        </div>
+      </div>
     </div>
     <div class="toolbar">
-      <button type="button" class="tbtn" onclick="saveLocal()">💾 บันทึกพอร์ตลงเครื่อง</button>
-      <button type="button" class="tbtn" onclick="copyShareUrl()">🔗 คัดลอกลิงก์แชร์พอร์ต</button>
-      <button type="button" class="tbtn" onclick="exportJson()">📤 ส่งออก JSON</button>
-      <button type="button" class="tbtn" onclick="document.getElementById('impFile').click()">📥 นำเข้า JSON</button>
+      <button type="button" class="tbtn" id="t_btnSave" onclick="saveLocal()">💾 บันทึกพอร์ตลงเครื่อง</button>
+      <button type="button" class="tbtn" id="t_btnShare" onclick="copyShareUrl()">🔗 คัดลอกลิงก์แชร์พอร์ต</button>
+      <button type="button" class="tbtn" id="t_btnExp" onclick="exportJson()">📤 ส่งออก JSON</button>
+      <button type="button" class="tbtn" id="t_btnImp" onclick="document.getElementById('impFile').click()">📥 นำเข้า JSON</button>
       <input type="file" id="impFile" accept=".json" style="display:none" onchange="importJson(event)">
-      <button type="button" class="tbtn" onclick="downloadIcs()">📅 นัดหมายเช็กพอร์ต (.ics)</button>
+      <button type="button" class="tbtn" id="t_btnIcs" onclick="downloadIcs()">📅 นัดหมายเช็กพอร์ต (.ics)</button>
       <span id="toast" style="color:#fde68a;font-size:12px;align-self:center;margin-left:6px"></span>
     </div>
   </div>
@@ -97,85 +108,91 @@
 <main class="wrap grid">
   <div class="stack">
     <section class="card">
-      <div class="title">1. โหมดถังภาษี รายได้ &amp; นโยบายปันผล</div>
-      <p class="desc">คัดเฉพาะกองทุนที่ลดหย่อนภาษีได้จริงเท่านั้น (ThaiESG, RMF และพอร์ต SSF/PVD เดิม)</p>
+      <div class="title" id="t_s1Title">1. โหมดถังภาษี รายได้ &amp; นโยบายปันผล</div>
+      <p class="desc" id="t_s1Desc">คัดเฉพาะกองทุนที่ลดหย่อนภาษีได้จริงเท่านั้น (ThaiESG, RMF และพอร์ต SSF/PVD เดิม)</p>
       <div class="fld">
-        <label>โหมดถังลดหย่อนภาษีปีนี้</label>
+        <label id="t_lblBucket">โหมดถังลดหย่อนภาษีปีนี้</label>
         <div class="seg">
-          <button type="button" class="active" data-b="both" onclick="setBucket('both')">ThaiESG + RMF</button>
-          <button type="button" data-b="esg" onclick="setBucket('esg')">เฉพาะ ThaiESG</button>
-          <button type="button" data-b="rmf" onclick="setBucket('rmf')">เฉพาะ RMF</button>
+          <button type="button" class="active" data-b="both" id="t_bBoth" onclick="setBucket('both')">ThaiESG + RMF</button>
+          <button type="button" data-b="esg" id="t_bEsg" onclick="setBucket('esg')">เฉพาะ ThaiESG</button>
+          <button type="button" data-b="rmf" id="t_bRmf" onclick="setBucket('rmf')">เฉพาะ RMF</button>
         </div>
       </div>
       <div class="fgrid">
-        <div class="fld"><label>รายได้ทั้งปี (บ.)</label><input type="number" id="inc" value="1500000" step="50000" oninput="recalc()"></div>
-        <div class="fld"><label>อายุปัจจุบัน (ปี)</label><input type="number" id="age" value="35" min="20" max="75" oninput="recalc()"></div>
-        <div class="fld"><label>ค่าลดหย่อนทั่วไป (บ.)</label><input type="number" id="ded" value="160000" step="10000" oninput="recalc()"></div>
-        <div class="fld"><label>PVD/กบข./บำนาญ ปีนี้</label><input type="number" id="pvd" value="100000" step="10000" oninput="recalc()"></div>
+        <div class="fld"><label id="t_lblInc">รายได้ทั้งปี (บ.)</label><input type="number" id="inc" value="1500000" step="50000" oninput="recalc()"></div>
+        <div class="fld"><label id="t_lblAge">อายุปัจจุบัน (ปี)</label><input type="number" id="age" value="35" min="20" max="75" oninput="recalc()"></div>
+        <div class="fld"><label id="t_lblDed">ค่าลดหย่อนทั่วไป (บ.)</label><input type="number" id="ded" value="160000" step="10000" oninput="recalc()"></div>
+        <div class="fld"><label id="t_lblPvd">PVD/กบข./บำนาญ ปีนี้</label><input type="number" id="pvd" value="100000" step="10000" oninput="recalc()"></div>
       </div>
       <div class="fld">
-        <label><span>💰 งบซื้อกองทุนใหม่ปีนี้ (บาท)</span><span id="capHint" style="color:var(--esg)"></span></label>
+        <label><span id="t_lblBud">💰 งบซื้อกองทุนใหม่ปีนี้ (บาท)</span><span id="capHint" style="color:var(--esg)"></span></label>
         <input type="number" id="bud" value="300000" step="10000" oninput="recalc()">
       </div>
       <div class="fgrid">
         <div class="fld">
-          <label>เกณฑ์จัดลำดับงบจำกัด</label>
+          <label id="t_lblPrio">เกณฑ์จัดลำดับงบจำกัด</label>
           <select id="prioMode" onchange="recalc()">
-            <option value="sharpe">เน้นเกาะเป้า / Sharpe สูงสุด</option>
-            <option value="unlock">เน้นปลดล็อกเงินไวตามอายุ</option>
+            <option value="sharpe" id="t_optSharpe">เน้นเกาะเป้า / Sharpe สูงสุด</option>
+            <option value="unlock" id="t_optUnlock">เน้นปลดล็อกเงินไวตามอายุ</option>
           </select>
         </div>
         <div class="fld">
-          <label>นโยบายปันผล (ThaiESG/SSF)</label>
+          <label id="t_lblDiv">นโยบายปันผล (ThaiESG/SSF)</label>
           <select id="divPref" onchange="onDivPref()">
-            <option value="acc">ไม่รับปันผล (สะสมมูลค่า)</option>
-            <option value="div">เน้นรับปันผล (หักภาษี 10%)</option>
+            <option value="acc" id="t_optAcc">ไม่รับปันผล (สะสมมูลค่า)</option>
+            <option value="div" id="t_optDiv">เน้นรับปันผล (หักภาษี 10%)</option>
           </select>
         </div>
       </div>
       <div class="qbox">
-        <div class="qrow"><span>ถัง <b>ThaiESG</b> (ล็อก 5 ปีเต็ม)</span><span id="qEsg">0 / 300,000 บ.</span></div>
+        <div class="qrow"><span id="t_qEsgLbl">ถัง <b>ThaiESG</b> (ล็อก 5 ปีเต็ม)</span><span id="qEsg">0 / 300,000</span></div>
         <div class="bar"><div id="bEsg" style="background:var(--esg);width:0%"></div></div>
-        <div class="qrow"><span>ถัง <b>RMF</b> (<span id="rmfLock">ล็อกถึงอายุ 55</span>)</span><span id="qRmf">0 / 350,000 บ.</span></div>
+        <div class="qrow"><span><b id="t_qRmfPrefix">ถัง RMF</b> (<span id="rmfLock">-</span>)</span><span id="qRmf">0 / 350,000</span></div>
         <div class="bar" style="margin:0"><div id="bRmf" style="background:var(--rmf);width:0%"></div></div>
       </div>
     </section>
 
     <section class="card">
       <div class="title">
-        <span>2. พอร์ตภาษีเดิม (SSF/PVD สับได้ vs ถือล็อก)</span>
-        <button type="button" class="pbtn" style="padding:2px 8px;font-size:11px" onclick="clrEx()">ล้างเป็น 0</button>
+        <span id="t_s2Title">2. พอร์ตภาษีเดิม (แยกละเอียด 32 หมวดย่อย)</span>
+        <div style="display:flex;gap:4px">
+          <button type="button" class="pbtn" style="padding:2px 7px;font-size:11px" id="t_btnSyncEx" onclick="syncActiveFromEx()">⚡ ดึงเข้าโมเดล</button>
+          <button type="button" class="pbtn" style="padding:2px 7px;font-size:11px" id="t_btnClr" onclick="clrEx()">ล้างเป็น 0</button>
+        </div>
       </div>
-      <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:12px">
-        <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="allowSwitch" checked onchange="recalc()" style="width:auto">สับเปลี่ยนใน SSF/PVD เดิมอัตโนมัติ</label>
-        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--esg)"><input type="checkbox" id="showAllEx" checked onchange="renderExVisibility()" style="width:auto">แสดงครบทั้ง 19 หมวด</label>
+      <div class="fld" style="margin-bottom:6px">
+        <input type="text" id="exSearch" placeholder="🔍 ค้นหาหมวดหุ้นเดิม (เช่น จีน A, H-Share, อินเดีย, เวียดนาม, เกาหลี...)" oninput="renderExVisibility()">
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:11.5px">
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="allowSwitch" checked onchange="recalc()" style="width:auto"><span id="t_chkSw">สับเปลี่ยนใน SSF/PVD เดิมอัตโนมัติ</span></label>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--esg)"><input type="checkbox" id="showAllEx" checked onchange="renderExVisibility()" style="width:auto"><span id="t_chkAllEx">แสดงครบทั้ง 32 หมวดย่อย</span></label>
       </div>
       <div class="scroll-y">
         <table class="ex-tbl">
-          <thead><tr><th>สินทรัพย์ลดหย่อนภาษี</th><th class="num">SSF/PVD เดิม</th><th class="num">RMF/ESG ล็อก</th></tr></thead>
+          <thead><tr><th id="t_thExAsset">หมวดสินทรัพย์ย่อย (32 ประเภท)</th><th class="num" id="t_thExSw">SSF/PVD สับได้</th><th class="num" id="t_thExLk">RMF/ESG ล็อก</th></tr></thead>
           <tbody id="exBody"></tbody>
         </table>
       </div>
       <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px">
-        <span>สับได้: <b id="sumSw">0</b> บ.</span>
-        <span>ล็อก: <b id="sumLk">0</b> บ.</span>
-        <span>รวมสุทธิ: <b id="sumAll">0</b> บ.</span>
+        <span><span id="t_sumSwLbl">สับได้:</span> <b id="sumSw">0</b></span>
+        <span><span id="t_sumLkLbl">ล็อก:</span> <b id="sumLk">0</b></span>
+        <span><span id="t_sumAllLbl">รวมสุทธิ:</span> <b id="sumAll">0</b></span>
       </div>
     </section>
 
     <section class="card">
-      <div class="title">3. เกณฑ์แจ้งเตือน Rebalance มืออาชีพ</div>
+      <div class="title" id="t_s3Title">3. เกณฑ์แจ้งเตือน Rebalance มืออาชีพ</div>
       <div class="fgrid">
         <div class="fld" style="margin:0">
-          <label>กฎที่ใช้เตือน</label>
+          <label id="t_lblRebRule">กฎที่ใช้เตือน</label>
           <select id="rebRule" onchange="recalc()">
-            <option value="5_25" selected>5/25 Rule (±5% หรือ ±25% ของเป้า)</option>
-            <option value="abs5">Absolute Band (±5% คงที่)</option>
-            <option value="custom">กำหนดกรอบคงที่เอง (±%)</option>
+            <option value="5_25" id="t_optR525" selected>5/25 Rule (±5% หรือ ±25% ของเป้า)</option>
+            <option value="abs5" id="t_optRAbs">Absolute Band (±5% คงที่)</option>
+            <option value="custom" id="t_optRCust">กำหนดกรอบคงที่เอง (±%)</option>
           </select>
         </div>
         <div class="fld" style="margin:0">
-          <label>กรอบกำหนดเอง (±%)</label>
+          <label id="t_lblRebCust">กรอบกำหนดเอง (±%)</label>
           <input type="number" id="rebCustom" value="4.0" min="1" max="20" step="0.5" oninput="recalc()">
         </div>
       </div>
@@ -183,43 +200,43 @@
     </section>
 
     <section class="card">
-      <div class="title">4. ช่วงเวลาข้อมูลย้อนหลัง (Lookback) &amp; สมมติฐาน</div>
-      <p class="desc">เลือกช่วงเวลาข้อมูลสถิติที่ใช้คำนวณผลตอบแทนคาดหวังและความผันผวน</p>
+      <div class="title" id="t_s4Title">4. ช่วงเวลาข้อมูลย้อนหลัง (Lookback) &amp; สมมติฐาน</div>
+      <p class="desc" id="t_s4Desc">เลือกช่วงเวลาข้อมูลสถิติที่ใช้คำนวณผลตอบแทนคาดหวังและความผันผวน</p>
       <div class="fld">
-        <label>ระยะเวลาข้อมูลย้อนหลังอ้างอิง</label>
+        <label id="t_lblLb">ระยะเวลาข้อมูลย้อนหลังอ้างอิง</label>
         <div class="seg">
-          <button type="button" data-lb="0" onclick="setLookback(0)">1 ปี</button>
-          <button type="button" data-lb="1" onclick="setLookback(1)">3 ปี</button>
-          <button type="button" class="active" data-lb="2" onclick="setLookback(2)">5 ปี (แนะนำ)</button>
-          <button type="button" data-lb="3" onclick="setLookback(3)">10 ปี / ระยะยาว</button>
+          <button type="button" data-lb="0" id="t_lb0" onclick="setLookback(0)">1 ปี</button>
+          <button type="button" data-lb="1" id="t_lb1" onclick="setLookback(1)">3 ปี</button>
+          <button type="button" class="active" data-lb="2" id="t_lb2" onclick="setLookback(2)">5 ปี (แนะนำ)</button>
+          <button type="button" data-lb="3" id="t_lb3" onclick="setLookback(3)">10 ปี / ระยะยาว</button>
         </div>
       </div>
       <div class="fld">
         <label style="justify-content:flex-start;gap:6px;cursor:pointer;font-weight:500">
           <input type="checkbox" id="shrinkChk" checked onchange="applyLookbackParams(false)" style="width:auto">
-          <span>เปิดโหมด Shrinkage (ผสมสมดุลระยะยาว 30% ลดพอร์ตเพี้ยนจากปีสุดโต่ง)</span>
+          <span id="t_chkShrink">เปิดโหมด Shrinkage (ผสมสมดุลระยะยาว 30% ลดพอร์ตเพี้ยน)</span>
         </label>
       </div>
       <details style="margin-top:6px">
-        <summary><span>⚙️ แก้ไขค่า μ, σ, TER, Div%, Rf และค่าเงินรายตัว</span><span style="color:var(--esg);font-size:12px">เปิด/ปิด ▾</span></summary>
+        <summary><span id="t_advSum">⚙️ แก้ไขค่า μ, σ, TER, Div%, Rf และค่าเงินรายตัว</span><span style="color:var(--esg);font-size:12px" id="t_advToggle">เปิด/ปิด ▾</span></summary>
         <div style="margin-top:10px">
           <div class="fgrid">
             <div class="fld"><label>Risk-Free Rf (%)</label><input type="number" id="rf" value="1.00" step="0.1" oninput="onParamEdit()"></div>
-            <div class="fld"><label>ค่าเงินต่างประเทศ</label>
+            <div class="fld"><label id="t_lblFx">ค่าเงินต่างประเทศ</label>
               <select id="fxMode" onchange="applyLookbackParams(false)">
-                <option value="unhedged">Unhedged (ไม่ป้องกันค่าเงิน)</option>
-                <option value="hedged">Hedged (ป้องกันค่าเงิน)</option>
+                <option value="unhedged" id="t_optUnhedged">Unhedged (ไม่ป้องกันค่าเงิน)</option>
+                <option value="hedged" id="t_optHedged">Hedged (ป้องกันค่าเงิน)</option>
               </select>
             </div>
           </div>
           <div class="scroll-y">
             <table>
-              <thead><tr><th>สินทรัพย์</th><th>μ%</th><th>σ%</th><th>TER%</th><th>Div%</th></tr></thead>
+              <thead><tr><th id="t_thAdvAsset">สินทรัพย์ (32 หมวด)</th><th>μ%</th><th>σ%</th><th>TER%</th><th>Div%</th></tr></thead>
               <tbody id="advBody"></tbody>
             </table>
           </div>
           <div style="text-align:right;margin-top:8px">
-            <button type="button" class="pbtn" style="font-size:11px;padding:3px 9px" onclick="resetDefaults()">คืนค่าตามช่วงเวลาที่เลือก</button>
+            <button type="button" class="pbtn" style="font-size:11px;padding:3px 9px" id="t_btnReset" onclick="resetDefaults()">คืนค่าตามช่วงเวลาที่เลือก</button>
           </div>
         </div>
       </details>
@@ -229,29 +246,29 @@
   <div class="stack">
     <div id="errBox" class="note" style="display:none;background:var(--err-s);color:var(--err)"></div>
     <div class="kpis">
-      <div class="kpi"><div class="kpi-l">เงินประหยัดภาษีปีนี้</div><div class="kpi-v" style="color:var(--ok)" id="kTax">0 ฿</div><div class="kpi-s" id="kTaxSub">-</div></div>
-      <div class="kpi"><div class="kpi-l">ผลตอบแทนสุทธิ (Net μ)</div><div class="kpi-v" id="kNet">0.00%</div><div class="kpi-s" id="kGross">-</div></div>
-      <div class="kpi"><div class="kpi-l">ความผันผวนรวม (σ)</div><div class="kpi-v" id="kVol">0.00%</div><div class="kpi-s" id="kRange">-</div></div>
-      <div class="kpi"><div class="kpi-l">Sharpe Ratio สุทธิ</div><div class="kpi-v" style="color:var(--esg)" id="kShp">0.00</div><div class="kpi-s" id="kTgtShp">-</div></div>
-      <div class="kpi"><div class="kpi-l">ปันผลสุทธิคาดการณ์/ปี</div><div class="kpi-v" style="color:var(--acc)" id="kDiv">0 ฿</div><div class="kpi-s" id="kDivSub">-</div></div>
+      <div class="kpi"><div class="kpi-l" id="t_k1">เงินประหยัดภาษีปีนี้</div><div class="kpi-v" style="color:var(--ok)" id="kTax">0 ฿</div><div class="kpi-s" id="kTaxSub">-</div></div>
+      <div class="kpi"><div class="kpi-l" id="t_k2">ผลตอบแทนสุทธิ (Net μ)</div><div class="kpi-v" id="kNet">0.00%</div><div class="kpi-s" id="kGross">-</div></div>
+      <div class="kpi"><div class="kpi-l" id="t_k3">ความผันผวนรวม (σ)</div><div class="kpi-v" id="kVol">0.00%</div><div class="kpi-s" id="kRange">-</div></div>
+      <div class="kpi"><div class="kpi-l" id="t_k4">Sharpe Ratio สุทธิ</div><div class="kpi-v" style="color:var(--esg)" id="kShp">0.00</div><div class="kpi-s" id="kTgtShp">-</div></div>
+      <div class="kpi"><div class="kpi-l" id="t_k5">ปันผลสุทธิคาดการณ์/ปี</div><div class="kpi-v" style="color:var(--acc)" id="kDiv">0 ฿</div><div class="kpi-s" id="kDivSub">-</div></div>
     </div>
 
     <div class="card" style="padding:11px 15px">
       <div class="title" style="font-size:13px;margin-bottom:7px">
-        <span>📊 แยกองค์ประกอบผลตอบแทนพอร์ตรวม (Gross vs Net Return &amp; Fee Drag)</span>
-        <span id="fee5YrBadge" class="bdg b-esg">ค่าธรรมเนียม 5 ปี: 0 บ.</span>
+        <span id="t_stripTitle">📊 แยกองค์ประกอบผลตอบแทนพอร์ตรวม (Gross vs Net Return &amp; Fee Drag)</span>
+        <span id="fee5YrBadge" class="bdg b-esg">-</span>
       </div>
       <div class="ret-strip">
-        <div>ก่อนหักค่าใช้จ่าย (Gross)<b id="rGross">0.00%</b></div>
-        <div>หักค่าธรรมเนียม (TER)<b style="color:var(--err)" id="rTer">-0.00%</b></div>
-        <div>หักภาษีปันผล 10%<b style="color:var(--acc)" id="rDivTax">-0.00%</b></div>
-        <div>ผลตอบแทนสุทธิจริง (Net)<b style="color:var(--ok)" id="rNet">0.00%</b></div>
+        <div><span id="t_st1">ก่อนหักค่าใช้จ่าย (Gross)</span><b id="rGross">0.00%</b></div>
+        <div><span id="t_st2">หักค่าธรรมเนียม (TER)</span><b style="color:var(--err)" id="rTer">-0.00%</b></div>
+        <div><span id="t_st3">หักภาษีปันผล 10%</span><b style="color:var(--acc)" id="rDivTax">-0.00%</b></div>
+        <div><span id="t_st4">ผลตอบแทนสุทธิจริง (Net)</span><b style="color:var(--ok)" id="rNet">0.00%</b></div>
       </div>
     </div>
 
     <section class="card">
       <div class="title">
-        <span>5. เส้น Efficient Frontier, Risk Parity &amp; ปรับสัดส่วนข้ามหมวดหมู่ (19 หมวด)</span>
+        <span id="t_s5Title">5. เส้น Efficient Frontier, Risk Parity &amp; ปรับสัดส่วนข้ามหมวดหมู่ (32 หมวดย่อย)</span>
         <span class="bdg b-esg" id="modeBadge">Max Sharpe</span>
       </div>
       <div class="pbar">
@@ -260,8 +277,8 @@
         <button type="button" class="pbtn" data-m="riskparity" onclick="setMode('riskparity')">⚖️ Risk Parity</button>
         <button type="button" class="pbtn" data-m="balanced" onclick="setMode('balanced')">📈 Balanced Growth</button>
         <button type="button" class="pbtn" data-m="aggressive" onclick="setMode('aggressive')">🚀 Aggressive Growth</button>
-        <button type="button" class="pbtn" data-m="target_ret" onclick="setMode('target_ret')">🎯 กำหนด Return เอง</button>
-        <button type="button" class="pbtn" data-m="target_vol" onclick="setMode('target_vol')">🎚️ กำหนดความเสี่ยง σ เอง</button>
+        <button type="button" class="pbtn" data-m="target_ret" id="t_mRet" onclick="setMode('target_ret')">🎯 กำหนด Return เอง</button>
+        <button type="button" class="pbtn" data-m="target_vol" id="t_mVol" onclick="setMode('target_vol')">🎚️ กำหนดความเสี่ยง σ เอง</button>
       </div>
       <div class="goal-row" id="goalRow">
         <span id="goalLbl">เป้าหมาย:</span>
@@ -273,19 +290,19 @@
         <div class="tt" id="chartTT"></div>
         <svg id="efSvg" viewBox="0 0 720 330"></svg>
         <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:11px;margin-top:5px;color:var(--sub)">
-          <span><span class="dot" style="background:#0f766e"></span>Efficient Frontier (ที่เปิดใช้)</span>
-          <span><span class="dot" style="background:#94a3b8"></span>เฉพาะ ThaiESG</span>
-          <span><span class="dot" style="background:#cbd5e1"></span>เส้น CAL</span>
-          <span><span class="dot" style="background:#64748b"></span>พอร์ตเดิม</span>
-          <span><span class="dot" style="background:#1d4ed8"></span>สัดส่วนเป้าหมาย</span>
-          <span><span class="dot" style="background:#d97706"></span>พอร์ตรวมหลังจัดจริง</span>
+          <span><span class="dot" style="background:#0f766e"></span><span id="t_lg1">Efficient Frontier (ที่เปิดใช้)</span></span>
+          <span><span class="dot" style="background:#94a3b8"></span><span id="t_lg2">เฉพาะ ThaiESG</span></span>
+          <span><span class="dot" style="background:#cbd5e1"></span><span id="t_lg3">เส้น CAL</span></span>
+          <span><span class="dot" style="background:#64748b"></span><span id="t_lg4">พอร์ตเดิม</span></span>
+          <span><span class="dot" style="background:#1d4ed8"></span><span id="t_lg5">สัดส่วนเป้าหมาย</span></span>
+          <span><span class="dot" style="background:#d97706"></span><span id="t_lg6">พอร์ตรวมหลังจัดจริง</span></span>
         </div>
       </div>
 
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px">
-        <span><b>ปรับข้ามหมวดได้อิสระ:</b> ลากแถบหัวหมวดใหญ่ หรือลากรายสินทรัพย์ (กด 🔓 เพื่อล็อกค่าเป็น 🔒 ไม่ให้ขยับตามตัวอื่น)</span>
+        <span id="t_slHint"><b>ปรับข้ามหมวดได้อิสระ:</b> ลากแถบหัวหมวดใหญ่ หรือลากรายสินทรัพย์ (กด 🔓 เพื่อล็อกค่าเป็น 🔒)</span>
         <div style="display:flex;gap:6px;align-items:center">
-          <button type="button" class="pbtn" style="padding:3px 9px" onclick="enableAllAssets()">เปิดครบ 19 ตัว</button>
+          <button type="button" class="pbtn" style="padding:3px 9px" id="t_btnEnAll" onclick="enableAllAssets()">เปิดครบ 32 หมวด</button>
           <button type="button" class="pbtn" style="padding:3px 9px" id="viewModeBtn" onclick="toggleSliderView()">มุมมอง: แยก 4 หมวดพับได้</button>
         </div>
       </div>
@@ -294,42 +311,42 @@
 
     <section class="card">
       <div class="title">
-        <span>6A. แผนสับเปลี่ยนปรับพอร์ตภายในถัง SSF / PVD เดิม (ไม่ใช้เงินใหม่)</span>
-        <span class="bdg b-ssf">เฉพาะกองทุนสิทธิภาษีเดิม</span>
+        <span id="t_s6aTitle">6A. แผนสับเปลี่ยนปรับพอร์ตภายในถัง SSF / PVD เดิม (ไม่ใช้เงินใหม่)</span>
+        <span class="bdg b-ssf" id="t_s6aBdg">สับเปลี่ยนฟรีไม่เสียสิทธิภาษี</span>
       </div>
       <div style="overflow-x:auto">
         <table>
-          <thead><tr><th>สินทรัพย์</th><th class="num">พอร์ตเดิมรวม</th><th class="num">สัดส่วนเดิม</th><th class="num">เป้าพอร์ตรวม</th><th>สถานะ Drift</th><th class="num">คำแนะนำสับเปลี่ยน SSF/PVD</th></tr></thead>
+          <thead><tr><th id="t_swTh1">หมวดสินทรัพย์ย่อย</th><th class="num" id="t_swTh2">พอร์ตเดิมรวม</th><th class="num" id="t_swTh3">สัดส่วนเดิม</th><th class="num" id="t_swTh4">เป้าพอร์ตรวม</th><th id="t_swTh5">สถานะ Drift</th><th class="num" id="t_swTh6">คำแนะนำสับเปลี่ยน SSF/PVD</th></tr></thead>
           <tbody id="switchBody"></tbody>
         </table>
       </div>
     </section>
 
     <section class="card">
-      <div class="title">6B. ใบสั่งซื้อกองทุนลดหย่อนภาษีปี 2569 แยกถัง (เฉพาะกองทุนหักภาษีได้เท่านั้น)</div>
+      <div class="title" id="t_s6bTitle">6B. ใบสั่งซื้อกองทุนลดหย่อนภาษีปี 2569 แยกถัง (เฉพาะกองทุนหักภาษีได้เท่านั้น)</div>
       <div class="fgrid" style="margin:8px 0 10px">
         <div class="fld" style="margin:0">
-          <label>โหมดการเลือกกองทุน</label>
+          <label id="t_lblShopMode">โหมดการเลือกกองทุน</label>
           <select id="shopMode" onchange="onShopMode()">
-            <option value="eclass">1) เน้น TER ต่ำสุด (E-Class / Passive ตัวท็อป)</option>
-            <option value="broker">2) สะสมมูลค่าจบในโบรกเกอร์ / ธนาคารเดียว</option>
-            <option value="custom">3) โหมดอิสระ (เลือก/พิมพ์ชื่อกองทุนภาษี &amp; TER เอง)</option>
+            <option value="eclass" id="t_sm1">(1) เน้น TER ต่ำสุด (E-Class / Passive ตัวท็อป)</option>
+            <option value="broker" id="t_sm2">(2) สะสมมูลค่าจบในโบรกเกอร์ / ธนาคารเดียว</option>
+            <option value="custom" id="t_sm3">(3) โหมดอิสระ (เลือก/พิมพ์ชื่อกองทุนภาษี &amp; TER เอง)</option>
           </select>
         </div>
         <div class="fld" id="brokerWrap" style="margin:0;display:none">
-          <label>เลือกโบรกเกอร์ / แอปที่ใช้ซื้อ</label>
+          <label id="t_lblBroker">เลือกโบรกเกอร์ / แอปที่ใช้ซื้อ</label>
           <select id="brokerSel" onchange="onShopMode()">
             <option value="open">Finnomena / InnovestX / Streaming Fund+ / Dime!</option>
-            <option value="kbank">K PLUS (กสิกรไทย KAsset)</option>
+            <option value="kbank">K PLUS (KAsset)</option>
             <option value="scb">SCB EASY / SCBAM</option>
-            <option value="bbl">Bangkok Bank (บลจ.บัวหลวง)</option>
-            <option value="ks">Krungsri @ccess (บลจ.กรุงศรี)</option>
+            <option value="bbl">Bangkok Bank (BBLAM)</option>
+            <option value="ks">Krungsri @ccess (KSAM)</option>
           </select>
         </div>
       </div>
       <div style="overflow-x:auto">
         <table>
-          <thead><tr><th>ถังภาษี</th><th>หมวดสินทรัพย์</th><th>กองทุนลดหย่อนภาษีที่เลือก</th><th class="num">TER%</th><th class="num">ปันผลสุทธิ/ปี</th><th class="num">ยอดซื้อเพิ่มปีนี้ (บ.)</th><th>ขายคืนได้</th></tr></thead>
+          <thead><tr><th id="t_shTh1">ถังภาษี</th><th id="t_shTh2">หมวดสินทรัพย์ย่อย</th><th id="t_shTh3">กองทุนลดหย่อนภาษีที่เลือก</th><th class="num">TER%</th><th class="num" id="t_shTh5">ปันผลสุทธิ/ปี</th><th class="num" id="t_shTh6">ยอดซื้อเพิ่มปีนี้</th><th id="t_shTh7">ขายคืนได้</th></tr></thead>
           <tbody id="shopBody"></tbody>
         </table>
       </div>
@@ -339,45 +356,150 @@
 </main>
 
 <script>
-var Z = 0, I_BOND = 0, I_GLBOND = 1, I_THEQ = 2, LB_EQ = 3;
+var Z = 0, I_MMF = 0, I_BOND = 1, I_THEQ = 3, LB_EQ = 3;
 
 var CATS = Array.of(
-  {id:0, name:'1. ตราสารหนี้ลดหย่อนภาษี (Fixed Income)'},
-  {id:1, name:'2. หุ้นหลัก & รายภูมิภาค/ประเทศ (Core & Regional)'},
-  {id:2, name:'3. หุ้นธีมเฉพาะทาง (Thematic & Sector RMF/SSF)'},
-  {id:3, name:'4. สินค้าโภคภัณฑ์ลดหย่อนภาษี (Tax-Saving Commodities)'}
+  {id:0, th:'1. ตลาดเงิน & ตราสารหนี้ลดหย่อนภาษี (3 หมวดย่อย)', en:'1. Tax-Saving Money Market & Fixed Income (3)'},
+  {id:1, th:'2. หุ้นไทย หุ้นโลก & รายประเทศ/รายกระดาน (21 หมวดย่อย)', en:'2. Granular Country, Share-Class & Core Equities (21)'},
+  {id:2, th:'3. หุ้นธีมเฉพาะทาง & อสังหาฯ/รีท (6 หมวดย่อย)', en:'3. Granular Thematic, Sector & REITs (6)'},
+  {id:3, th:'4. สินค้าโภคภัณฑ์ลดหย่อนภาษี (2 หมวดย่อย)', en:'4. Tax-Saving Commodities (2)'}
 );
 
-var RAW_ASSETS = Array.of(
-  {id:'th_bond', cat:0, short:'ตราสารหนี้ไทย ESG', col:'#0d9488', thOk:true,  mu:'2.8,2.4,2.35,2.5', sd:'5.3,5.4,5.5,5.2', ter:0.09, dvP:2.0, sw:100000, lk:50000, fac:'.04,.04,.58,.12,.14', f:{e:'SCBTB(ThaiESGE)',o:'KKP GB THAI ESG',k:'K-ESGSI-ThaiESG',s:'SCBTB(ThaiESGA)',b:'B-SI-THAIESG',ks:'KFESGSI-ThaiESG-A',rmf:'KKP INRMF / KFAFIXRMF'}},
-  {id:'gl_bond', cat:0, short:'ตราสารหนี้โลก Global Bond', col:'#0284c7', thOk:false, mu:'3.9,3.5,4.4,4.5', sd:'6.5,7.2,6.8,6.4', ter:0.85, dvP:0, sw:0, lk:0, fac:'.18,.05,.65,.18,.00', f:{e:'UGISRMF / KT-BOND RMF',o:'UGISRMF / K-GDBONDRMF',k:'K-GDBONDRMF',s:'SCBRMGB',b:'B-GLOBALBONDRMF',ks:'KFGDBONDRMF'}},
-  {id:'th_eq',   cat:1, short:'หุ้นไทย Passive ESG/SET', col:'#059669', thOk:true,  mu:'14.5,5.8,6.0,6.2', sd:'14.3,15.0,15.0,15.5', ter:0.14, dvP:3.6, sw:50000, lk:50000, fac:'.32,.30,.05,.02,.55', f:{e:'SCBTP(ThaiESGA)',ed:'SCBTP(ThaiESGE) (ปันผล)',o:'K-TNZ-ThaiESG / ES-SETESG-ThaiESG-A',od:'T-ThaiESG-D / KFTHAIESGD (ปันผล)',k:'K-TNZ-ThaiESG',s:'SCBTP(ThaiESGA)',b:'B-TOP-THAIESG',ks:'KFTHAIESGA',rmf:'SCBSET50RMF(E) / K-SET50RMF'}},
-  {id:'gl_core', cat:1, short:'หุ้นโลกแกนหลัก MSCI ACWI', col:'#2563eb', thOk:false, mu:'13.2,10.4,8.5,8.6', sd:'13.8,15.0,15.5,15.2', ter:0.65, dvP:0, sw:50000, lk:0, fac:'.91,.20,.05,.05,.04', f:{e:'TLWORLDRMF / KKP PGE RMF-UH',o:'KKP PGE RMF-UH / KT-GEQUH RMF',k:'K-WORLDXRMF',s:'SCBRMWORLD',b:'B-GLOBALRMF',ks:'KFWORLDRMF'}},
-  {id:'us_sp500',cat:1, short:'หุ้นสหรัฐฯ S&P 500', col:'#4f46e5', thOk:false, mu:'15.8,12.2,9.2,9.5', sd:'14.5,15.8,16.5,16.0', ter:0.59, dvP:0, sw:0, lk:50000, fac:'.92,.08,.04,.04,.02', f:{e:'TLUS500RMF',o:'K-US500XRMF / KKP US500 RMF-UH',k:'K-US500XRMF',s:'SCBRMS&P500',b:'B-USALPHARMF',ks:'KFUSINDXRMF'}},
-  {id:'us_ndq',  cat:1, short:'หุ้นสหรัฐฯ NASDAQ-100', col:'#6366f1', thOk:false, mu:'19.5,15.4,10.8,11.2', sd:'19.2,21.0,21.5,20.8', ter:0.65, dvP:0, sw:0, lk:0, fac:'.88,.08,.02,.02,.01', f:{e:'TLUSNDQRMF / K-USXNDQRMF',o:'K-USXNDQRMF / ES-NDQPINRMF',k:'K-USXNDQRMF',s:'SCBRMNDQ',b:'B-INNOTECHRMF',ks:'KFNDQRMF'}},
-  {id:'eu_pan',  cat:1, short:'หุ้นยุโรปทั้งทวีป (Pan-EU)', col:'#0ea5e9', thOk:false, mu:'6.3,8.1,7.4,7.5', sd:'14.2,15.6,16.0,15.8', ter:0.46, dvP:0, sw:0, lk:0, fac:'.78,.16,.06,.06,.03', f:{e:'TEURMF-A / SCBEUROPE(SSFE)',o:'ES-EGRMF / KFEURORMF / TEURMF-A',k:'K-EURORMF',s:'SCBRMEU',b:'ES-EGRMF (ผ่านบลน.)',ks:'KFEURORMF'}},
-  {id:'eu_zone', cat:1, short:'หุ้นยูโรโซน (Eurozone 50)', col:'#0369a1', thOk:false, mu:'5.5,8.4,7.6,7.6', sd:'15.0,16.4,16.8,16.5', ter:0.85, dvP:0, sw:0, lk:0, fac:'.79,.15,.05,.05,.03', f:{e:'MEGA10EURORMF / TISCOEU-SSF',o:'MEGA10EURORMF / ES-EGRMF',k:'K-EURORMF',s:'SCBRMEU',b:'MEGA10EURORMF (ผ่านบลน.)',ks:'KFEURORMF'}},
-  {id:'jp_eq',   cat:1, short:'หุ้นญี่ปุ่น (Japan)', col:'#e11d48', thOk:false, mu:'10.2,11.0,7.8,7.4', sd:'15.5,16.2,16.0,15.8', ter:0.80, dvP:0, sw:0, lk:0, fac:'.68,.25,.02,.02,.04', f:{e:'SCBRMJAPAN(E) / ES-JERMF',o:'ES-JERMF / KT-JAPAN RMF',k:'K-JPXRMF',s:'SCBRMJAPAN',b:'B-NIPPONRMF',ks:'KFJAPANRMF'}},
-  {id:'axj_eq',  cat:1, short:'หุ้นเอเชีย ex-Japan', col:'#db2777', thOk:false, mu:'8.4,5.6,6.8,7.4', sd:'16.2,17.5,17.8,17.2', ter:0.85, dvP:0, sw:0, lk:0, fac:'.52,.68,.04,.05,.12', f:{e:'SCBRMAXJ / ES-ASIARMF',o:'ES-ASIARMF / SCBRMAXJ',k:'ES-ASIARMF (ผ่านบลน.)',s:'SCBRMAXJ',b:'B-ASIARMF',ks:'ES-ASIARMF (ผ่านบลน.)'}},
-  {id:'em_xcn',  cat:1, short:'ตลาดเกิดใหม่ EM ex-China', col:'#be185d', thOk:false, mu:'11.0,8.6,7.9,8.0', sd:'16.5,17.4,17.8,17.5', ter:0.88, dvP:0, sw:0, lk:0, fac:'.54,.62,.04,.06,.10', f:{e:'KF-EMXCN-INDXRMF',o:'KF-EMXCN-INDXRMF / ES-EAERMF',k:'KF-EMXCN-INDXRMF (ผ่านบลน.)',s:'KF-EMXCN-INDXRMF (ผ่านบลน.)',b:'ES-EAERMF (ผ่านบลน.)',ks:'KF-EMXCN-INDXRMF'}},
-  {id:'cn_eq',   cat:1, short:'หุ้นจีน (All China / A-Share)', col:'#dc2626', thOk:false, mu:'7.5,-1.5,4.5,6.8', sd:'22.5,24.0,23.0,22.0', ter:0.95, dvP:0, sw:0, lk:0, fac:'.32,.72,.02,.04,.08', f:{e:'TCHARMF-A / SCBASHARE(SSFE)',o:'ES-CORMF / K-CHINARMF',k:'K-CHINARMF',s:'SCBRMCHA',b:'B-CHINARMF',ks:'KFACHINARMF'}},
-  {id:'in_vn',   cat:1, short:'หุ้นอินเดีย & เวียดนาม', col:'#ea580c', thOk:false, mu:'12.4,11.8,9.4,9.2', sd:'17.8,18.5,19.0,18.5', ter:1.05, dvP:0, sw:0, lk:0, fac:'.42,.56,.02,.04,.08', f:{e:'KKP INDIA RMF-UH / K-VIETNAMRMF',o:'K-INDIARMF / KFINDIARMF / PRINCIPAL VNEQRMF',k:'K-INDIARMF / K-VIETNAMRMF',s:'SCBRMINDIA',b:'B-INDIARMF',ks:'KFINDIARMF'}},
-  {id:'thm_semi',cat:2, short:'ธีม AI, Semicon & Cyber', col:'#7c3aed', thOk:false, mu:'24.0,17.5,11.8,11.5', sd:'24.5,25.5,25.0,24.0', ter:0.85, dvP:0, sw:0, lk:0, fac:'.85,.18,.00,.02,.02', f:{e:'SCBRMSEMI / LHCYBERRMF',o:'SCBRMSEMI / K-GTECHRMF / LHCYBERRMF',k:'K-GTECHRMF',s:'SCBRMSEMI',b:'B-INNOTECHRMF',ks:'KFHTECHRMF'}},
-  {id:'thm_hlth',cat:2, short:'ธีม Healthcare & Biotech', col:'#10b981', thOk:false, mu:'5.8,6.4,7.6,8.2', sd:'14.0,14.8,15.2,15.0', ter:1.05, dvP:0, sw:0, lk:0, fac:'.72,.06,.08,.04,.02', f:{e:'MHEALTHRMF / KT-HEALTHC RMF',o:'K-GHEALTHRMF / MHEALTHRMF',k:'K-GHEALTHRMF',s:'SCBRMGHC',b:'BCARERMF',ks:'KFHEALTHRMF'}},
-  {id:'thm_cln', cat:2, short:'ธีม Clean Energy & ESG โลก', col:'#16a34a', thOk:false, mu:'4.2,3.8,6.8,7.8', sd:'19.5,21.0,20.5,19.5', ter:1.15, dvP:0, sw:0, lk:0, fac:'.70,.22,.06,.06,.04', f:{e:'MRENEWRMF / K-CHANGE-RMF',o:'K-CHANGE-RMF / MRENEWRMF',k:'K-CHANGE-RMF',s:'SCBRMCLEAN',b:'B-SIPRMF',ks:'KFCLIMATERMF'}},
-  {id:'thm_reit',cat:2, short:'ธีม Global REITs & Infra', col:'#0891b2', thOk:false, mu:'6.5,4.8,6.2,6.8', sd:'14.8,15.6,15.5,15.0', ter:0.95, dvP:0, sw:0, lk:0, fac:'.58,.14,.36,.10,.08', f:{e:'KFINFRARMF / SCBRMPIN',o:'KFINFRARMF / K-PROPIRMF',k:'K-PROPIRMF',s:'SCBRMPIN',b:'B-IRFOFRMF',ks:'KFINFRARMF'}},
-  {id:'cmd_gold',cat:3, short:'ทองคำแท่ง (Gold RMF/SSF)', col:'#d97706', thOk:false, mu:'28.5,15.2,8.8,6.2', sd:'15.2,14.8,14.5,14.5', ter:0.53, dvP:0, sw:0, lk:0, fac:'.04,.04,.18,.88,.02', f:{e:'UOBGRMF-H / SCBGOLDRMF(E)',o:'UOBGRMF-H / ES-GOLDRMF-UH',k:'K-GOLDRMF',s:'SCBGOLDRMF',b:'BGOLDRMF',ks:'KFGOLDRMF'}},
-  {id:'cmd_prec',cat:3, short:'โลหะมีค่า & เหมืองแร่ RMF', col:'#b45309', thOk:false, mu:'22.0,11.5,7.4,6.0', sd:'22.0,23.5,23.0,22.0', ter:1.15, dvP:0, sw:0, lk:0, fac:'.24,.10,.14,.80,.02', f:{e:'KT-PRECIOUS RMF',o:'KT-PRECIOUS RMF',k:'KT-PRECIOUS RMF (ผ่านบลน.)',s:'KT-PRECIOUS RMF (ผ่านบลน.)',b:'KT-PRECIOUS RMF (ผ่านบลน.)',ks:'KT-PRECIOUS RMF (ผ่านบลน.)'}}
+var I18N = {
+  th: {
+    appTitle:'ThaiESG, RMF & SSF Optimizer v3.2 (32 หมวดย่อยกองทุนลดหย่อนภาษี)',
+    appSub:'แยกหุ้นรายประเทศละเอียดสุด (จีน A/H/All, อินเดีย, เวียดนาม, เกาหลี, อาเซียน ฯลฯ) · สับเปลี่ยน SSF/PVD เดิม · 1Y/3Y/5Y/10Y & 5/25 Rule',
+    deadline:'⏰ ซื้อวันสุดท้ายปีภาษี 2569: พุธที่ 30 ธ.ค. 2569 (ก่อน Cut-off 15:30 น.)',
+    btnSave:'💾 บันทึกพอร์ตลงเครื่อง', btnShare:'🔗 คัดลอกลิงก์แชร์พอร์ต', btnExp:'📤 ส่งออก JSON', btnImp:'📥 นำเข้า JSON', btnIcs:'📅 นัดหมายเช็กพอร์ต (.ics)',
+    s1Title:'1. โหมดถังภาษี รายได้ & นโยบายปันผล', s1Desc:'คัดเฉพาะกองทุนที่ลดหย่อนภาษีได้จริงเท่านั้น (ThaiESG, RMF และพอร์ต SSF/PVD เดิม)',
+    lblBucket:'โหมดถังลดหย่อนภาษีปีนี้', bBoth:'ThaiESG + RMF', bEsg:'เฉพาะ ThaiESG', bRmf:'เฉพาะ RMF',
+    lblInc:'รายได้ทั้งปี (บ.)', lblAge:'อายุปัจจุบัน (ปี)', lblDed:'ค่าลดหย่อนทั่วไป (บ.)', lblPvd:'PVD/กบข./บำนาญ ปีนี้',
+    lblBud:'💰 งบซื้อกองทุนใหม่ปีนี้ (บาท)', lblPrio:'เกณฑ์จัดลำดับงบจำกัด', optSharpe:'เน้นเกาะเป้า / Sharpe สูงสุด', optUnlock:'เน้นปลดล็อกเงินไวตามอายุ',
+    lblDiv:'นโยบายปันผล (ThaiESG/SSF)', optAcc:'ไม่รับปันผล (สะสมมูลค่า)', optDiv:'เน้นรับปันผล (หักภาษี 10%)',
+    qEsgLbl:'ถัง <b>ThaiESG</b> (ล็อก 5 ปีเต็ม)', qRmfPrefix:'ถัง RMF',
+    s2Title:'2. พอร์ตภาษีเดิม (แยกละเอียด 32 หมวดย่อย)', btnSyncEx:'⚡ ดึงเข้าโมเดล', btnClr:'ล้างเป็น 0', chkSw:'สับเปลี่ยนใน SSF/PVD เดิมอัตโนมัติ', chkAllEx:'แสดงครบทั้ง 32 หมวดย่อย',
+    exPh:'🔍 ค้นหาหมวดหุ้นเดิม (เช่น จีน A, H-Share, อินเดีย, เวียดนาม, เกาหลี...)',
+    thExAsset:'หมวดสินทรัพย์ย่อย (32 ประเภท)', thExSw:'SSF/PVD สับได้', thExLk:'RMF/ESG ล็อก', sumSwLbl:'สับได้:', sumLkLbl:'ล็อก:', sumAllLbl:'รวมสุทธิ:',
+    s3Title:'3. เกณฑ์แจ้งเตือน Rebalance มืออาชีพ', lblRebRule:'กฎที่ใช้เตือน', optR525:'5/25 Rule (±5% หรือ ±25% ของเป้า)', optRAbs:'Absolute Band (±5% คงที่)', optRCust:'กำหนดกรอบคงที่เอง (±%)', lblRebCust:'กรอบกำหนดเอง (±%)',
+    s4Title:'4. ช่วงเวลาข้อมูลย้อนหลัง (Lookback) & สมมติฐาน', s4Desc:'เลือกช่วงเวลาข้อมูลสถิติที่ใช้คำนวณผลตอบแทนคาดหวังและความผันผวน',
+    lblLb:'ระยะเวลาข้อมูลย้อนหลังอ้างอิง', lb0:'1 ปี', lb1:'3 ปี', lb2:'5 ปี (แนะนำ)', lb3:'10 ปี / ระยะยาว',
+    chkShrink:'เปิดโหมด Shrinkage (ผสมสมดุลระยะยาว 30% ลดพอร์ตเพี้ยน)', advSum:'⚙️ แก้ไขค่า μ, σ, TER, Div%, Rf และค่าเงินรายตัว', advToggle:'เปิด/ปิด ▾',
+    lblFx:'ค่าเงินต่างประเทศ', optUnhedged:'Unhedged (ไม่ป้องกันค่าเงิน)', optHedged:'Hedged (ป้องกันค่าเงิน)', thAdvAsset:'สินทรัพย์ (32 หมวด)', btnReset:'คืนค่าตามช่วงเวลาที่เลือก',
+    k1:'เงินประหยัดภาษีปีนี้', k2:'ผลตอบแทนสุทธิ (Net μ)', k3:'ความผันผวนรวม (σ)', k4:'Sharpe Ratio สุทธิ', k5:'ปันผลสุทธิคาดการณ์/ปี',
+    stripTitle:'📊 แยกองค์ประกอบผลตอบแทนพอร์ตรวม (Gross vs Net Return & Fee Drag)', st1:'ก่อนหักค่าใช้จ่าย (Gross)', st2:'หักค่าธรรมเนียม (TER)', st3:'หักภาษีปันผล 10%', st4:'ผลตอบแทนสุทธิจริง (Net)',
+    s5Title:'5. เส้น Efficient Frontier, Risk Parity & ปรับสัดส่วนข้ามหมวดหมู่ (32 หมวดย่อย)', mRet:'🎯 กำหนด Return เอง', mVol:'🎚️ กำหนดความเสี่ยง σ เอง',
+    lg1:'Efficient Frontier (ที่เปิดใช้)', lg2:'เฉพาะ ThaiESG', lg3:'เส้น CAL', lg4:'พอร์ตเดิม', lg5:'สัดส่วนเป้าหมาย', lg6:'พอร์ตรวมหลังจัดจริง',
+    slHint:'<b>ปรับข้ามหมวดได้อิสระ:</b> ลากแถบหัวหมวดใหญ่ หรือลากรายสินทรัพย์ (กด 🔓 เพื่อล็อกค่าเป็น 🔒)', btnEnAll:'เปิดครบ 32 หมวด',
+    viewGrp:'มุมมอง: แยก 4 หมวดพับได้', viewFlat:'มุมมอง: แสดงรวมหน้าเดียว',
+    s6aTitle:'6A. แผนสับเปลี่ยนปรับพอร์ตภายในถัง SSF / PVD เดิม (ไม่ใช้เงินใหม่)', s6aBdg:'สับเปลี่ยนฟรีไม่เสียสิทธิภาษี',
+    swTh1:'หมวดสินทรัพย์ย่อย', swTh2:'พอร์ตเดิมรวม', swTh3:'สัดส่วนเดิม', swTh4:'เป้าพอร์ตรวม', swTh5:'สถานะ Drift', swTh6:'คำแนะนำสับเปลี่ยน SSF/PVD',
+    s6bTitle:'6B. ใบสั่งซื้อกองทุนลดหย่อนภาษีปี 2569 แยกถัง (เฉพาะกองทุนหักภาษีได้เท่านั้น)', lblShopMode:'โหมดการเลือกกองทุน',
+    sm1:'(1) เน้น TER ต่ำสุด (E-Class / Passive ตัวท็อป)', sm2:'(2) สะสมมูลค่าจบในโบรกเกอร์ / ธนาคารเดียว', sm3:'(3) โหมดอิสระ (เลือก/พิมพ์ชื่อกองทุนภาษี & TER เอง)',
+    lblBroker:'เลือกโบรกเกอร์ / แอปที่ใช้ซื้อ', shTh1:'ถังภาษี', shTh2:'หมวดสินทรัพย์ย่อย', shTh3:'กองทุนลดหย่อนภาษีที่เลือก', shTh5:'ปันผลสุทธิ/ปี', shTh6:'ยอดซื้อเพิ่มปีนี้', shTh7:'ขายคืนได้',
+    axisX:'แกน X: ความผันผวนต่อปี — Annualized Volatility (σ, % ต่อปี)', axisY:'แกน Y: ผลตอบแทนคาดหวังสุทธิ (Net μ, % ต่อปี)'
+  },
+  en: {
+    appTitle:'ThaiESG, RMF & SSF Optimizer v3.2 (32 Granular Tax-Saving Classes)',
+    appSub:'Full country & share-class split (China A/H/All, India, Vietnam, Korea, ASEAN, etc.) · SSF/PVD switching · 1Y/3Y/5Y/10Y & 5/25 Rule',
+    deadline:'⏰ Tax Year 2026 Cut-off: Wed, Dec 30, 2026 (before ~15:30 ICT)',
+    btnSave:'💾 Save to Browser', btnShare:'🔗 Copy Shareable Link', btnExp:'📤 Export JSON', btnImp:'📥 Import JSON', btnIcs:'📅 Rebalance Reminder (.ics)',
+    s1Title:'1. Tax Bucket Mode, Income & Dividend Policy', s1Desc:'Strictly tax-deductible Thai funds only (ThaiESG, RMF, and legacy SSF/PVD)',
+    lblBucket:'Tax Deduction Bucket Mode', bBoth:'ThaiESG + RMF', bEsg:'ThaiESG Only', bRmf:'RMF Only',
+    lblInc:'Annual Income (THB)', lblAge:'Current Age (Yrs)', lblDed:'Standard Deductions (THB)', lblPvd:'PVD/GPF/Pension This Yr',
+    lblBud:'💰 New Investment Budget (THB)', lblPrio:'Limited-Budget Priority', optSharpe:'Max Sharpe / Target Frontier', optUnlock:'Fastest Unlock by Age',
+    lblDiv:'Dividend Policy (ThaiESG/SSF)', optAcc:'Accumulating (No Dividend)', optDiv:'Dividend-Paying (10% WHT)',
+    qEsgLbl:'<b>ThaiESG</b> Bucket (5-Yr Lock)', qRmfPrefix:'RMF Bucket',
+    s2Title:'2. Existing Tax Portfolio (32 Granular Classes)', btnSyncEx:'⚡ Sync to Model', btnClr:'Reset to 0', chkSw:'Auto-rebalance within existing SSF/PVD', chkAllEx:'Show all 32 classes',
+    exPh:'🔍 Search holdings (e.g. China A, H-Share, India, Vietnam, Korea...)',
+    thExAsset:'Granular Asset Class (32)', thExSw:'Switchable SSF/PVD', thExLk:'Locked RMF/ESG', sumSwLbl:'Switchable:', sumLkLbl:'Locked:', sumAllLbl:'Total Post-Buy:',
+    s3Title:'3. Institutional Rebalance Drift Rules', lblRebRule:'Alert Standard', optR525:'5/25 Rule (±5% or ±25% of target)', optRAbs:'Absolute Band (±5% fixed)', optRCust:'Custom Fixed Band (±%)', lblRebCust:'Custom Band (±%)',
+    s4Title:'4. Historical Lookback Window & Assumptions', s4Desc:'Select the empirical lookback horizon used for expected return and volatility',
+    lblLb:'Reference Lookback Horizon', lb0:'1 Year', lb1:'3 Years', lb2:'5 Years (Rec.)', lb3:'10Y / Equilibrium',
+    chkShrink:'Enable Shrinkage (30% long-term equilibrium blend to reduce corner solutions)', advSum:'⚙️ Customize μ, σ, TER, Div%, Rf & FX Mode', advToggle:'Show/Hide ▾',
+    lblFx:'Foreign Currency Mode', optUnhedged:'Unhedged (FX Exposed)', optHedged:'FX Hedged (THB)', thAdvAsset:'Asset Class (32)', btnReset:'Reset to Selected Horizon',
+    k1:'Tax Saved This Year', k2:'Net Expected Return (μ)', k3:'Portfolio Volatility (σ)', k4:'Net Sharpe Ratio', k5:'Est. Net Dividend / Yr',
+    stripTitle:'📊 Return Decomposition (Gross vs Net Return & Fee Drag)', st1:'Gross Expected Return', st2:'Weighted Fee Drag (TER)', st3:'10% Dividend Tax Drag', st4:'Net Portfolio Return',
+    s5Title:'5. Efficient Frontier, Risk Parity & Cross-Category Sliders (32 Classes)', mRet:'🎯 Target Return', mVol:'🎚️ Target Volatility σ',
+    lg1:'Efficient Frontier (Active)', lg2:'ThaiESG-Only Curve', lg3:'CAL Line', lg4:'Existing Portfolio', lg5:'Target Weights', lg6:'Achieved Post-Buy',
+    slHint:'<b>Cross-Category Control:</b> Drag category headers or individual assets (click 🔓 to lock weight 🔒)', btnEnAll:'Enable All 32',
+    viewGrp:'View: 4 Collapsible Groups', viewFlat:'View: Single Flat List',
+    s6aTitle:'6A. Tax-Free Rebalancing Plan Inside Legacy SSF / PVD (Zero New Cash)', s6aBdg:'Tax-Free Internal Switch',
+    swTh1:'Granular Asset Class', swTh2:'Existing Total', swTh3:'Current %', swTh4:'Target %', swTh5:'Drift Status', swTh6:'SSF/PVD Switch Action',
+    s6bTitle:'6B. Actionable Tax-Saving Buy Orders — Tax Year 2026 (Tax-Eligible Funds Only)', lblShopMode:'Fund Selection Mode',
+    sm1:'(1) Lowest TER (Direct AMC E-Class / Top Passive)', sm2:'(2) Single Broker / Bank App (Accumulating)', sm3:'(3) Unrestricted Custom Fund & TER Input',
+    lblBroker:'Select Broker / Platform', shTh1:'Bucket', shTh2:'Granular Asset Class', shTh3:'Selected Tax-Saving Fund', shTh5:'Net Div / Yr', shTh6:'New Buy Amount', shTh7:'Unlock Year',
+    axisX:'X-Axis: Annualized Volatility (σ, % per year)', axisY:'Y-Axis: Net Expected Return (Net μ, % per year)'
+  }
+};
+
+var STRAT_I18N = {
+  th: {
+    gmv:'<b>🛡️ Global Min Variance (GMV):</b> สัดส่วนที่ให้ความผันผวนรวมต่ำที่สุดบนเส้น Efficient Frontier เน้นตลาดเงิน ตราสารหนี้ไทย และพันธบัตรโลก เหมาะกับผู้เน้นรักษาเงินต้นสูงสุด',
+    maxsharpe:'<b>⭐ Max Sharpe Ratio:</b> จุดที่เส้น CAL สัมผัสเส้น Efficient Frontier ให้ผลตอบแทนสุทธิส่วนเพิ่มต่อ 1 หน่วยความเสี่ยงคุ้มค่าที่สุด เหมาะเป็นพอร์ตหลักระยะกลาง-ยาว',
+    riskparity:'<b>⚖️ Risk Parity (Equal Risk Contribution):</b> ไม่พึ่งพาการเดาผลตอบแทน แต่จัดน้ำหนักให้ทุกสินทรัพย์ที่เปิดใช้งานส่งผลต่อความเสี่ยงรวม (Risk Contrib.) เท่าๆ กัน ทนทานทุกสภาวะตลาด',
+    balanced:'<b>📈 Balanced Growth (เติบโตสมดุล):</b> ขยับขึ้นทางขวาบนเหนือจุด Max Sharpe (สินทรัพย์เสี่ยงราว 60%–75%) เร่งเงินต้นเติบโตโดยยังมีตราสารหนี้และทองคำประคองพอร์ต',
+    aggressive:'<b>🚀 Aggressive Growth (เติบโตเชิงรุก):</b> โซนปลายขวาบนของเส้น Frontier (สินทรัพย์เสี่ยง 85%–95%) ยอมรับความผันผวนระยะสั้นเพื่อผลตอบแทนทบต้นสูงสุดระยะยาว 10–20 ปี',
+    target_ret:'<b>🎯 กำหนด Return เป้าหมายเอง:</b> ค้นหาพอร์ตบนเส้น Efficient Frontier ที่มีความผันผวนต่ำที่สุดที่ทำผลตอบแทนสุทธิได้ตามเป้าหมายที่คุณระบุ',
+    target_vol:'<b>🎚️ กำหนดเพดานความเสี่ยง σ เอง:</b> ค้นหาพอร์ตบนเส้น Efficient Frontier ที่ให้ผลตอบแทนสุทธิสูงสุดโดยคุมความผันผวนรวมไม่ให้เกินเพดานที่ตั้งไว้',
+    custom:'<b>✏️ Custom Cross-Category Allocation:</b> ปรับสัดส่วนข้ามหมวดหมู่อย่างอิสระ ลากได้ทั้งระดับหมวดใหญ่และรายสินทรัพย์ พร้อมกด 🔒 ล็อกตัวที่ไม่ต้องการให้ขยับ'
+  },
+  en: {
+    gmv:'<b>🛡️ Global Min Variance (GMV):</b> Minimizes total portfolio volatility along the Efficient Frontier, anchored by Money Market, Thai ESG, and Global Bonds.',
+    maxsharpe:'<b>⭐ Max Sharpe Ratio:</b> Tangency portfolio where the Capital Allocation Line touches the Efficient Frontier—maximizing excess net return per unit of risk.',
+    riskparity:'<b>⚖️ Risk Parity (Equal Risk Contribution):</b> Agnostic to return forecasts; equalizes the percentage risk contribution across every enabled asset class.',
+    balanced:'<b>📈 Balanced Growth:</b> Moves up the Efficient Frontier above Max Sharpe (~60%–75% growth assets) to accelerate compounding while keeping fixed-income & gold buffers.',
+    aggressive:'<b>🚀 Aggressive Growth:</b> Upper-right Efficient Frontier (~85%–95% equities/growth) accepting higher short-term swings for maximum 10–20 year compounding.',
+    target_ret:'<b>🎯 Target Net Return Solver:</b> Solves for the minimum-volatility portfolio on the Efficient Frontier that achieves your specified net expected return.',
+    target_vol:'<b>🎚️ Target Volatility Solver:</b> Solves for the maximum-return portfolio on the Efficient Frontier without exceeding your specified volatility ceiling (σ).',
+    custom:'<b>✏️ Custom Cross-Category Allocation:</b> Freely adjust weights across categories or individual assets; click 🔒 to pin specific asset weights while sliding others.'
+  }
+};
+
+// Format: id|cat|th|en|col|thOk|mu(1,3,5,10Y)|sd(1,3,5,10Y)|ter|dvP|sw|lk|fac(6:gl,cn,em,rt,au,th)|e|o|k|s|b|ks|rmfAlt|esgDiv
+var SPEC = Array.of(
+  'th_mmf|0|ตลาดเงินไทย (Money Market)|Thai Money Market|#64748b|0|1.4,1.6,1.3,1.4|0.4,0.5,0.5,0.5|0.03|0|0|0|.00,.00,.00,.22,.02,.02|DAOL-MONYRMF|KKP MMRMF / ES-MMRMF|K-MMRMF|SCBTMFPLUS-RMF|B-TNTVRMF|KFCASHRMF||',
+  'th_bond|0|ตราสารหนี้ไทย / พันธบัตร ESG|Thai ESG & Gov Bonds|#0d9488|1|2.8,2.4,2.35,2.5|5.3,5.4,5.5,5.2|0.09|2.0|100000|50000|.04,.02,.04,.62,.12,.14|SCBTB(ThaiESGE)|KKP GB THAI ESG|K-ESGSI-ThaiESG|SCBTB(ThaiESGA)|B-SI-THAIESG|KFESGSI-ThaiESG-A|KKP INRMF / KFAFIXRMF|SCBTB(ThaiESGE)',
+  'gl_bond|0|ตราสารหนี้โลก (Global Bond)|Global Aggregate Bonds|#0284c7|0|3.9,3.5,4.4,4.5|6.5,7.2,6.8,6.4|0.85|0|0|0|.18,.04,.06,.68,.16,.00|UGISRMF / KT-BOND RMF|UGISRMF / K-GDBONDRMF|K-GDBONDRMF|SCBRMGB|B-GLOBALBONDRMF|KFGDBONDRMF||',
+  'th_eq_lg|1|หุ้นไทยใหญ่ Passive (SETESG/SET50)|Thai Large-Cap (SETESG/SET50)|#059669|1|14.5,5.8,6.0,6.2|14.3,15.0,15.0,15.5|0.14|3.6|50000|50000|.30,.12,.22,.05,.02,.68|SCBTP(ThaiESGA)|K-TNZ-ThaiESG / ES-SETESG-ThaiESG-A|K-TNZ-ThaiESG|SCBTP(ThaiESGA)|B-TOP-THAIESG|KFTHAIESGA|SCBRMS50 / K-SET50RMF|SCBTP(ThaiESGE) (Div)',
+  'th_eq_hd|1|หุ้นไทยปันผลสูง / คุณภาพ|Thai High-Dividend / Quality|#10b981|1|18.0,11.5,7.2,7.0|12.5,13.2,13.5,13.8|1.20|4.2|0|0|.26,.10,.20,.08,.04,.66|KKP EQ THAI ESG / THDRMF-A|KKP EQ THAI ESG / THDRMF-A|K-ESG-ThaiESG|SCBTA(ThaiESGA)|B-THAIESG / BSIRIRMF|KFTHAIESGA / KFDIVRMF|THDRMF-A / TLDIVRMF / BSIRIRMF|T-ThaiESG-D / KFTHAIESGD (Div)',
+  'th_eq_sm|1|หุ้นไทยขนาดกลาง-เล็ก (Mid-Small)|Thai Mid-Small Cap Equity|#34d399|1|9.5,4.2,5.8,6.5|17.5,18.2,18.5,18.0|1.35|2.5|0|0|.28,.12,.24,.04,.02,.65|ASP-SME-ThaiESG|ASP-SME-ThaiESG / B-SM-RMF|K-MIDSMALLRMF|SCBSM-ThaiESG|B-SM-RMF|KFSME-RMF|B-SM-RMF / ASP-SMERMF|ASP-SME-ThaiESG (Div)',
+  'gl_core|1|หุ้นโลกแกนหลัก (MSCI ACWI)|Global Core Equity (ACWI)|#2563eb|0|14.2,10.8,8.5,8.6|13.8,15.0,15.5,15.2|0.65|0|50000|0|.90,.12,.18,.05,.05,.04|TLWORLDRMF / KKP PGE RMF-UH|KKP PGE RMF-UH / KT-WEQ RMF|K-WORLDXRMF|SCBRMWORLD|B-GLOBALRMF|KFWORLDRMF||',
+  'gl_qual|1|หุ้นโลกเติบโตคุณภาพ / ปันผลโลก|Global Quality & Dividend|#1d4ed8|0|12.5,9.8,8.2,8.4|13.2,14.4,14.8,14.5|0.95|0|0|0|.86,.10,.14,.08,.05,.03|ES-GQGRMF / KF-GDIVRMF|ES-GQGRMF / B-GLOBALRMF / KF-GDIVRMF|K-GLOBE-RMF|SCBRMLEQ|B-GLOBALRMF|KF-GDIVRMF / KFGBRANDRMF||',
+  'us_sp500|1|หุ้นสหรัฐฯ ขนาดใหญ่ (S&P 500)|US Large-Cap (S&P 500)|#4f46e5|0|15.8,12.2,9.2,9.5|14.5,15.8,16.5,16.0|0.59|0|0|50000|.92,.05,.08,.04,.03,.02|TLUS500RMF|K-US500XRMF / KKP US500 RMF-UH|K-US500XRMF|SCBRMS&P500|B-USALPHARMF|KFUSINDFXRMF||',
+  'us_ndq|1|หุ้นเทคฯ สหรัฐฯ (NASDAQ-100)|US Big Tech (NASDAQ-100)|#6366f1|0|19.5,15.4,10.8,11.2|19.2,21.0,21.5,20.8|0.65|0|0|0|.89,.06,.08,.02,.02,.01|TLUSNDQRMF / K-USXNDQRMF|K-USXNDQRMF / ES-NDQPINRMF|K-USXNDQRMF|SCBRMNDQ(A)|B-INNOTECHRMF|KFNDQRMF||',
+  'us_sm|1|หุ้นสหรัฐฯ กลาง-เล็ก (US Small Cap)|US Small-Mid Cap Equity|#818cf8|0|11.2,7.8,7.6,8.2|19.8,21.2,21.0,20.2|1.15|0|0|0|.82,.04,.10,.05,.03,.02|SCBRM2000 / ABAGS-SSF|SCBRM2000 / ASP-USSMALL-SSF|K-USSMALL (Omnibus)|SCBRM2000|ABAGS-SSF (Omnibus)|KFUS-RMF||',
+  'eu_pan|1|หุ้นยุโรปทั้งทวีป (Pan-Europe 600)|Pan-Europe Equity (STOXX 600)|#0ea5e9|0|11.2,11.4,7.5,7.5|14.2,15.6,16.0,15.8|0.46|0|0|0|.78,.10,.15,.06,.06,.03|TEURMF-A / SCBRMEU|TEURMF-A / ES-EGRMF / KFEURORMF|KEURMF|SCBRMEU|ES-EGRMF (Omnibus)|KFEURORMF||',
+  'eu_zone|1|หุ้นกลุ่มยูโรโซน (Eurozone 50)|Eurozone Equity (EURO STOXX 50)|#0369a1|0|9.8,10.6,7.6,7.6|15.0,16.4,16.8,16.5|0.85|0|0|0|.79,.10,.14,.05,.05,.03|MEGA10EURORMF / TISCOEU-SSF|MEGA10EURORMF / ES-EGRMF|KEURMF|SCBRMEU|MEGA10EURORMF (Omnibus)|KFEURORMF||',
+  'jp_eq|1|หุ้นญี่ปุ่น (Nikkei 225 / TOPIX)|Japan Equity (Nikkei / TOPIX)|#e11d48|0|20.0,18.5,8.4,7.6|15.5,16.2,16.0,15.8|0.75|0|0|0|.68,.12,.22,.02,.02,.04|SCBRMJP / KF-JP-INDXRMF|SCBRMJP / ES-JERMF / KF-JP-INDXRMF|K-JPXRMF|SCBRMJP|B-NIPPONRMF|KF-JP-INDXRMF / KFJAPANRMF||',
+  'axj_eq|1|หุ้นเอเชียแปซิฟิก ex-Japan|Asia Pacific ex-Japan Equity|#db2777|0|8.4,5.6,6.8,7.4|16.2,17.5,17.8,17.2|0.85|0|0|0|.48,.42,.56,.04,.05,.12|SCBRMAXJ|SCBRMAXJ / ES-ASIARMF / ABAPAC-RMF|ES-ASIARMF (Omnibus)|SCBRMAXJ|B-ASIARMF|KF-ORTFLEXRMF||',
+  'asean_eq|1|หุ้นอาเซียน / อินโดนีเซีย (ASEAN)|ASEAN / Indonesia Equity|#f43f5e|0|1.2,2.8,4.8,5.8|13.8,14.5,15.0,14.8|1.25|0|0|0|.34,.16,.58,.05,.04,.34|B-ASEANRMF / ES-INDONESIA-RMF|B-ASEANRMF / ES-INDONESIA-RMF|B-ASEANRMF (Omnibus)|B-ASEANRMF (Omnibus)|B-ASEANRMF|B-ASEANRMF (Omnibus)||',
+  'em_broad|1|หุ้นตลาดเกิดใหม่รวม (Broad EM)|Global Emerging Markets|#9d174d|0|9.2,6.4,6.6,7.2|16.8,17.8,18.2,17.8|0.95|0|0|0|.50,.38,.58,.04,.06,.10|ES-EAERMF|ES-EAERMF / K-EMERGRMF|K-EMERGRMF|SCBRMEM|ES-EAERMF (Omnibus)|KFEMRMF||',
+  'em_xcn|1|ตลาดเกิดใหม่ไม่รวมจีน (EM ex-China)|Emerging Markets ex-China|#be185d|0|11.5,8.8,7.9,8.0|16.2,17.2,17.5,17.2|0.88|0|0|0|.52,.14,.68,.04,.06,.10|KF-EMXCN-INDXRMF|KF-EMXCN-INDXRMF|KF-EMXCN-INDXRMF (Omnibus)|KF-EMXCN-INDXRMF (Omnibus)|KF-EMXCN-INDXRMF (Omnibus)|KF-EMXCN-INDXRMF||',
+  'cn_a|1|หุ้นจีนแผ่นดินใหญ่ A-Shares (CSI 300)|China A-Shares (Onshore CSI 300)|#dc2626|0|-12.3,5.1,3.8,6.5|21.5,23.5,22.8,22.0|0.85|0|0|0|.24,.82,.20,.02,.02,.05|SCBRMCHA / KF-CSI300-INDXRMF|SCBRMCHA / TCHARMF-A / KT-ASHARES RMF|KT-ASHARES RMF (Omnibus)|SCBRMCHA|B-CHINAARMF|KF-CSI300-INDXRMF / KFACHINRMF||',
+  'cn_h|1|หุ้นจีนฮ่องกง H-Shares (HSCEI)|China H-Shares (Hong Kong HSCEI)|#b91c1c|0|-14.0,10.3,3.5,6.2|23.0,24.8,24.0,22.8|0.85|0|0|0|.34,.80,.22,.02,.02,.05|KF-HSHARE-INDXRMF / TCHRMF|KF-HSHARE-INDXRMF / TCHRMF|TCHRMF (Omnibus)|SCBCE(SSF) / Omnibus|TCHRMF (Omnibus)|KF-HSHARE-INDXRMF||',
+  'cn_all|1|หุ้นจีนรวมทุกตลาด & China Tech|All-China & China Tech Equity|#991b1b|0|-8.5,6.2,4.2,6.8|23.5,25.0,24.2,23.0|1.05|0|0|0|.38,.81,.20,.02,.02,.04|KCHINARMF / MEGA10CHINARMF|KCHINARMF / UCHINARMF / SCBRMCTECH|KCHINARMF|SCBRMMLCA / SCBRMCTECH|B-CHINESSF / B-CHINAARMF|KFCHINARMF / KFCMEGARMF||',
+  'in_eq|1|หุ้นอินเดียเดี่ยว (India Equity)|India Equity|#ea580c|0|11.8,12.6,9.8,9.5|17.2,18.0,18.5,18.2|1.05|0|0|0|.38,.12,.68,.02,.04,.06|KKP INDIA RMF-UH / KFINDIARMF|KFINDIARMF / KINDIARMF / B-INDIAMRMF|KINDIARMF|SCBRMINDIA|B-INDIAMRMF|KFINDIARMF||',
+  'vn_eq|1|หุ้นเวียดนามเดี่ยว (Vietnam Equity)|Vietnam Equity|#d97706|0|13.2,9.4,8.6,8.8|20.5,21.8,22.0,21.2|1.25|0|0|0|.30,.15,.58,.02,.02,.08|PRINCIPAL VNEQRMF / KVIETNAMRMF|PRINCIPAL VNEQRMF / ONE-VIETNAMRMF-A|KVIETNAMRMF|SCBRMVIET(A)|B-VIETNAMRMF|KFVIETRMF||',
+  'kr_eq|1|หุ้นเกาหลีใต้ (South Korea Equity)|South Korea Equity|#0284c7|0|8.6,7.5,7.2,7.4|19.0,20.2,20.0,19.5|0.90|0|0|0|.58,.22,.52,.02,.02,.05|SCBRMKEQ|SCBRMKEQ|SCBRMKEQ (Omnibus)|SCBRMKEQ|SCBRMKEQ (Omnibus)|SCBRMKEQ (Omnibus)||',
+  'thm_semi|2|ธีมเซมิคอนดักเตอร์ (Semiconductors)|Semiconductors Equity|#7c3aed|0|24.5,18.2,12.2,11.8|25.5,26.8,26.0,24.8|0.85|0|0|0|.84,.08,.18,.00,.02,.02|SCBRMSEMI|SCBRMSEMI|SCBRMSEMI (Omnibus)|SCBRMSEMI|B-INNOTECHRMF|KFHTECHRMF||',
+  'thm_ai|2|ธีม AI, Cloud & Cybersecurity|AI, Cloud & Cybersecurity|#6d28d9|0|22.0,15.8,11.0,10.8|22.5,23.8,23.2,22.2|1.05|0|0|0|.86,.08,.12,.02,.02,.02|LHCYBERRMF / KT-WTAI RMF|LHCYBERRMF / K-GTECHRMF / MEGA10AIRMF|K-GTECHRMF|SCBRMDIGI(A)|B-INNOTECHRMF|KFGTECHRMF||',
+  'thm_hlth|2|ธีมสุขภาพและการแพทย์ (Healthcare)|Healthcare & Biotech|#059669|0|5.8,6.4,7.6,8.2|14.0,14.8,15.2,15.0|1.05|0|0|0|.72,.04,.06,.08,.04,.02|MHEALTHRMF / KT-HEALTHC RMF|K-GHEALTHRMF / MHEALTHRMF|KGHRMF|SCBRMGHC|BCARERMF|KFHCARERMF||',
+  'thm_cln|2|ธีมพลังงานสะอาด & Climate โลก|Clean Energy & Global Climate|#16a34a|0|4.2,3.8,6.8,7.8|19.5,21.0,20.5,19.5|1.15|0|0|0|.70,.14,.18,.06,.06,.04|MRENEWRMF / K-CHANGE-RMF|K-CHANGE-RMF / MRENEWRMF|K-CHANGE-RMF|SCBRMCLEAN|B-SIPRMF|KFCLIMATERMF||',
+  'reit_th|2|อสังหาฯ และรีทไทย/สิงคโปร์ (REITs)|Thai & Asian Property / REITs|#0891b2|0|12.5,3.2,4.5,5.6|13.5,14.2,14.5,14.0|1.18|0|0|0|.24,.06,.18,.38,.06,.48|SCBRMPIN / M-PROP RMF|M-PROP RMF / K-PROPRMF / IN-RMF|K-PROPRMF|SCBRMPIN|B-IRFOFRMF|KFPROPRMF||',
+  'reit_gl|2|อสังหาฯ & โครงสร้างพื้นฐานโลก|Global REITs & Infrastructure|#0e7490|0|9.8,7.5,6.4,6.8|14.5,15.5,15.4,14.8|1.05|0|0|0|.58,.06,.12,.38,.10,.06|K-GIFRMF / KFINFRARMF|K-GIFRMF / KFINFRARMF / SCBRMGIF|K-GIFRMF / K-PROPIRMF|SCBRMGIF|B-IRFOFRMF|KFINFRARMF||',
+  'cmd_gold|3|ทองคำแท่ง (Physical Gold RMF/SSF)|Physical Gold (RMF/SSF)|#d97706|0|26.0,16.5,8.8,6.2|15.2,14.8,14.5,14.5|0.53|0|0|0|.04,.04,.04,.18,.88,.02|UOBGRMF-H / SCBGOLDRMF(E)|UOBGRMF-H / BGOLDRMF / ES-GOLDRMF-UH|K-GOLDRMF|SCBGOLDRMF|BGOLDRMF|KFGOLDRMF||',
+  'cmd_prec|3|โลหะมีค่า & เหมืองแร่ (Precious RMF)|Precious Metals & Mining|#b45309|0|21.0,11.5,7.4,6.0|22.0,23.5,23.0,22.0|1.15|0|0|0|.24,.06,.10,.14,.80,.02|KT-PRECIOUS RMF|KT-PRECIOUS RMF|KT-PRECIOUS RMF (Omnibus)|KT-PRECIOUS RMF (Omnibus)|KT-PRECIOUS RMF (Omnibus)|KT-PRECIOUS RMF (Omnibus)||'
 );
 
-var ASSETS = RAW_ASSETS.map(function(r){
-  return {
-    id:r.id, cat:r.cat, short:r.short, col:r.col, thOk:r.thOk,
-    mu:r.mu.split(',').map(Number),
-    sd:r.sd.split(',').map(Number),
-    fac:r.fac.split(',').map(Number),
-    ter:r.ter, dvP:r.dvP, sw:r.sw, lk:r.lk, f:r.f
-  };
+var ASSETS = SPEC.map(function(line){
+  var p = line.split('|');
+  var idx = 0;
+  var id=p[idx++], cat=Number(p[idx++]), th=p[idx++], en=p[idx++], col=p[idx++], thOk=p[idx++]==='1';
+  var mu=p[idx++].split(',').map(Number), sd=p[idx++].split(',').map(Number);
+  var ter=Number(p[idx++]), dvP=Number(p[idx++]), sw=Number(p[idx++]), lk=Number(p[idx++]);
+  var fac=p[idx++].split(',').map(Number);
+  var fe=p[idx++], fo=p[idx++], fk=p[idx++], fs=p[idx++], fb=p[idx++], fks=p[idx++], frmf=p[idx++], fediv=p[idx++];
+  return {id:id,cat:cat,th:th,en:en,col:col,thOk:thOk,mu:mu,sd:sd,ter:ter,dvP:dvP,sw:sw,lk:lk,fac:fac,f:{e:fe,o:fo,k:fk,s:fs,b:fb,ks:fks,rmf:frmf,ediv:fediv}};
 });
 var N = ASSETS.length;
 
@@ -386,27 +508,22 @@ for(var i=0;i<N;i++){
   CORR[i]=[];
   for(var j=0;j<N;j++){
     if(i===j) CORR[i][j]=1;
-    else { var dp=0; for(var fIdx=0;fIdx<5;fIdx++) dp+=ASSETS[i].fac[fIdx]*ASSETS[j].fac[fIdx]; CORR[i][j]=dp; }
+    else { var dp=0; for(var fk=0;fk<6;fk++) dp+=ASSETS[i].fac[fk]*ASSETS[j].fac[fk]; CORR[i][j]=dp; }
   }
 }
 
 var TAX_LIM = '150000,300000,500000,750000,1000000,2000000,5000000,1000000000000'.split(',').map(Number);
 var TAX_RATE = '0,0.05,0.10,0.15,0.20,0.25,0.30,0.35'.split(',').map(Number);
 
-var STRAT = {
-  gmv:'<b>🛡️ Global Min Variance (GMV):</b> สัดส่วนที่ให้ความผันผวนรวมต่ำที่สุดบนเส้น Efficient Frontier เน้นตราสารหนี้ไทยและพันธบัตรโลกเป็นแกนหลัก เหมาะกับผู้เน้นรักษาเงินต้นสูงสุด',
-  maxsharpe:'<b>⭐ Max Sharpe Ratio:</b> จุดที่เส้น CAL สัมผัสเส้น Efficient Frontier ให้ผลตอบแทนสุทธิส่วนเพิ่มต่อ 1 หน่วยความเสี่ยงคุ้มค่าที่สุด เหมาะเป็นพอร์ตหลักระยะกลาง-ยาว',
-  riskparity:'<b>⚖️ Risk Parity (Equal Risk Contribution):</b> ไม่พึ่งพาการเดาผลตอบแทน แต่จัดน้ำหนักให้ทุกสินทรัพย์ที่เปิดใช้งานส่งผลต่อความเสี่ยงรวม (Risk Contrib.) เท่าๆ กัน ทนทานทุกสภาวะตลาด',
-  balanced:'<b>📈 Balanced Growth (เติบโตสมดุล):</b> ขยับขึ้นทางขวาบนเหนือจุด Max Sharpe (สินทรัพย์เสี่ยงราว 60%–75%) เร่งเงินต้นเติบโตโดยยังมีตราสารหนี้และทองคำประคองพอร์ต',
-  aggressive:'<b>🚀 Aggressive Growth (เติบโตเชิงรุก):</b> โซนปลายขวาบนของเส้น Frontier (สินทรัพย์เสี่ยง 85%–95%) ยอมรับความผันผวนระยะสั้นเพื่อผลตอบแทนทบต้นสูงสุดระยะยาว 10–20 ปี',
-  target_ret:'<b>🎯 กำหนด Return เป้าหมายเอง:</b> ค้นหาพอร์ตบนเส้น Efficient Frontier ที่มีความผันผวนต่ำที่สุดที่ทำผลตอบแทนสุทธิได้ตามเป้าหมายที่คุณระบุ',
-  target_vol:'<b>🎚️ กำหนดเพดานความเสี่ยง σ เอง:</b> ค้นหาพอร์ตบนเส้น Efficient Frontier ที่ให้ผลตอบแทนสุทธิสูงสุดโดยคุมความผันผวนรวมไม่ให้เกินเพดานที่ตั้งไว้',
-  custom:'<b>✏️ Custom Cross-Category Allocation:</b> ปรับสัดส่วนข้ามหมวดหมู่อย่างอิสระ ลากได้ทั้งระดับหมวดใหญ่และรายสินทรัพย์ พร้อมกด 🔒 ล็อกตัวที่ไม่ต้องการให้ขยับ'
-};
+var DEF_IDS = 'th_bond:28,gl_bond:10,th_eq_lg:12,gl_core:15,us_sp500:15,eu_pan:5,thm_semi:5,cmd_gold:10';
+var INIT_W = ASSETS.map(function(){ return 0; });
+DEF_IDS.split(',').forEach(function(pair){
+  var kv=pair.split(':');
+  for(var u=0;u<N;u++) if(ASSETS[u].id===kv[Z]) INIT_W[u]=Number(kv);
+});
 
-var INIT_W = '28,10,12,15,15,0,5,0,0,0,0,0,0,5,0,0,0,10,0'.split(',').map(Number);
 var st = {
-  bucket:'both', mode:'maxsharpe', lb:2, flatView:false,
+  lang:'th', bucket:'both', mode:'maxsharpe', lb:2, flatView:false,
   catOpen:'1,1,1,1'.split(',').map(Boolean),
   en: INIT_W.map(function(v){ return v > 0; }),
   pin: INIT_W.map(function(){ return false; }),
@@ -415,19 +532,58 @@ var st = {
 };
 
 function el(id){ return document.getElementById(id); }
-function fmt(n){ return Math.round(n).toLocaleString('th-TH'); }
+function isEN(){ return st.lang === 'en'; }
+function tr(k){ return I18N[st.lang][k] || k; }
+function aLbl(i){ return isEN() ? ASSETS[i].en : ASSETS[i].th; }
+function ccy(){ return isEN() ? ' THB' : ' บ.'; }
+function fmt(n){ return Math.round(n).toLocaleString(isEN() ? 'en-US' : 'th-TH'); }
 function nv(id){ return Math.max(0, parseFloat(el(id).value)||0); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 function toast(m){ el('toast').textContent=m; setTimeout(function(){ if(el('toast').textContent===m) el('toast').textContent=''; },3200); }
 
+function applyStaticI18n(){
+  document.documentElement.lang = st.lang;
+  var dict = I18N[st.lang], keys = Object.keys(dict);
+  for(var i=0;i<keys.length;i++){
+    var k = keys[i], node = el('t_'+k);
+    if(node){
+      if(k==='qEsgLbl' || k==='slHint') node.innerHTML = dict[k];
+      else node.textContent = dict[k];
+    }
+  }
+  el('exSearch').placeholder = tr('exPh');
+  el('viewModeBtn').textContent = st.flatView ? tr('viewFlat') : tr('viewGrp');
+  var lgBtns = document.querySelectorAll('[data-lg]');
+  for(var b=0;b<lgBtns.length;b++) lgBtns[b].classList.toggle('active', lgBtns[b].getAttribute('data-lg')===st.lang);
+  for(var c=0;c<4;c++) if(el('excat_'+c)) el('excat_'+c).textContent = isEN() ? CATS[c].en : CATS[c].th;
+  for(var j=0;j<N;j++){
+    if(el('exlbl_'+j)) el('exlbl_'+j).textContent = aLbl(j);
+    if(el('advlbl_'+j)) el('advlbl_'+j).textContent = aLbl(j);
+  }
+  el('stratDesc').innerHTML = STRAT_I18N[st.lang][st.mode] || STRAT_I18N[st.lang].custom;
+}
+
+function setLang(lg){
+  st.lang = (lg === 'en') ? 'en' : 'th';
+  localStorage.setItem('thaiesg_rmf_lang', st.lang);
+  applyStaticI18n();
+  renderSlidersDOM();
+  if(st.mode==='target_ret' || st.mode==='target_vol') updateGoalLabels();
+  recalc();
+}
+
 function initUI(){
-  var exH='', adH='';
+  var exH='', adH='', lastCat=-1;
   for(var i=0;i<N;i++){
     var a=ASSETS[i];
-    exH += '<tr id="exr_'+i+'"><td><span class="dot" style="background:'+a.col+'"></span><b>'+a.short+'</b></td>'
+    if(a.cat !== lastCat){
+      lastCat = a.cat;
+      exH += '<tr class="ex-cat-row" id="excatrow_'+lastCat+'"><td colspan="3" id="excat_'+lastCat+'">'+(isEN()?CATS[lastCat].en:CATS[lastCat].th)+'</td></tr>';
+    }
+    exH += '<tr id="exr_'+i+'"><td><span class="dot" style="background:'+a.col+'"></span><b id="exlbl_'+i+'">'+aLbl(i)+'</b></td>'
       + '<td class="num"><input type="number" id="sw_'+i+'" value="'+a.sw+'" step="10000" min="0" oninput="recalc()"></td>'
       + '<td class="num"><input type="number" id="lk_'+i+'" value="'+a.lk+'" step="10000" min="0" oninput="recalc()"></td></tr>';
-    adH += '<tr><td><b>'+a.short+'</b></td>'
+    adH += '<tr><td><b id="advlbl_'+i+'">'+aLbl(i)+'</b></td>'
       + '<td><input type="number" class="sm-in" id="mu_'+i+'" value="'+a.mu[st.lb].toFixed(2)+'" step="0.2" oninput="onParamEdit()"></td>'
       + '<td><input type="number" class="sm-in" id="sd_'+i+'" value="'+a.sd[st.lb].toFixed(2)+'" step="0.5" oninput="onParamEdit()"></td>'
       + '<td><input type="number" class="sm-in" id="tr_'+i+'" value="'+a.ter.toFixed(2)+'" step="0.05" oninput="onParamEdit()"></td>'
@@ -435,25 +591,53 @@ function initUI(){
   }
   el('exBody').innerHTML=exH;
   el('advBody').innerHTML=adH;
+  detectInitialLang();
+  applyStaticI18n();
   renderSlidersDOM();
   applyLookbackParams(true);
   loadSaved();
 }
 
+function detectInitialLang(){
+  try{
+    if(location.search.indexOf('lang=en')!==-1 || location.hash.indexOf('lang=en')!==-1){ st.lang='en'; return; }
+    var sv = localStorage.getItem('thaiesg_rmf_lang');
+    if(sv==='en' || sv==='th') st.lang = sv;
+  }catch(e){}
+}
+
 function renderExVisibility(){
-  var all=el('showAllEx').checked;
+  var all = el('showAllEx').checked;
+  var q = (el('exSearch').value || '').trim().toLowerCase();
+  var catVis = Array.of(false,false,false,false);
   for(var i=0;i<N;i++){
+    var a = ASSETS[i];
+    var matchQ = !q || a.th.toLowerCase().indexOf(q)!==-1 || a.en.toLowerCase().indexOf(q)!==-1 || a.id.indexOf(q)!==-1;
     var hasVal = nv('sw_'+i)>0 || nv('lk_'+i)>0 || st.en[i];
-    el('exr_'+i).style.display = (all || hasVal) ? '' : 'none';
+    var vis = matchQ && (all || hasVal || Boolean(q));
+    el('exr_'+i).style.display = vis ? '' : 'none';
+    if(vis) catVis[a.cat] = true;
   }
+  for(var c=0;c<4;c++) if(el('excatrow_'+c)) el('excatrow_'+c).style.display = catVis[c] ? '' : 'none';
+}
+
+function syncActiveFromEx(){
+  var cnt=0;
+  for(var i=0;i<N;i++){
+    if(nv('sw_'+i)>0 || nv('lk_'+i)>0){ if(!st.en[i]){ st.en[i]=true; cnt++; } }
+  }
+  renderSlidersDOM();
+  renderExVisibility();
+  if(st.mode!=='custom') setMode(st.mode); else recalc();
+  toast(isEN() ? ('⚡ Enabled '+cnt+' class(es) from holdings') : ('⚡ ดึงสินทรัพย์เดิมเข้าโมเดลเพิ่ม '+cnt+' หมวด'));
 }
 
 function buildAssetRowHTML(i){
   var a=ASSETS[i];
   return '<div class="arow">'
-    + '<input type="checkbox" id="en_'+i+'" '+(st.en[i]?'checked':'')+' onchange="toggleAsset('+i+',this.checked)" title="เปิด/ปิดสินทรัพย์">'
-    + '<button type="button" class="pin-btn '+(st.pin[i]?'pinned':'')+'" id="pin_'+i+'" onclick="togglePin('+i+')" title="ล็อก/ปลดล็อกสัดส่วน">'+(st.pin[i]?'🔒':'🔓')+'</button>'
-    + '<label for="en_'+i+'" style="cursor:pointer;display:flex;align-items:center;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span class="dot" style="background:'+a.col+'"></span>'+a.short+'</label>'
+    + '<input type="checkbox" id="en_'+i+'" '+(st.en[i]?'checked':'')+' onchange="toggleAsset('+i+',this.checked)">'
+    + '<button type="button" class="pin-btn '+(st.pin[i]?'pinned':'')+'" id="pin_'+i+'" onclick="togglePin('+i+')">'+(st.pin[i]?'🔒':'🔓')+'</button>'
+    + '<label for="en_'+i+'" style="cursor:pointer;display:flex;align-items:center;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(aLbl(i))+'"><span class="dot" style="background:'+a.col+'"></span>'+aLbl(i)+'</label>'
     + '<input type="range" id="sl_'+i+'" min="0" max="100" value="'+st.w[i]+'" '+((st.en[i]&&!st.pin[i])?'':'disabled')+' oninput="onSlide('+i+',this.value)">'
     + '<input type="number" class="sm-in" id="pc_'+i+'" min="0" max="100" value="'+st.w[i]+'" '+((st.en[i]&&!st.pin[i])?'':'disabled')+' onchange="onSlide('+i+',this.value)">'
     + '<span class="num" style="font-size:11px;color:var(--mut)" id="rc_'+i+'">Risk 0%</span></div>';
@@ -468,10 +652,11 @@ function renderSlidersDOM(){
   } else {
     for(var c=0;c<4;c++){
       var cSum=0; for(var k=0;k<N;k++) if(ASSETS[k].cat===c) cSum+=st.w[k];
+      var cTitle = isEN() ? CATS[c].en : CATS[c].th;
       h += '<div class="cat-box">'
         + '<div class="cat-hdr">'
-        + '<span style="cursor:pointer" onclick="toggleCatOpen('+c+')">'+CATS[c].name+'</span>'
-        + '<input type="range" id="csl_'+c+'" min="0" max="100" value="'+cSum+'" oninput="onCatSlide('+c+',this.value)" title="ลากปรับสัดส่วนทั้งหมวดข้ามไปหมวดอื่น">'
+        + '<span style="cursor:pointer" onclick="toggleCatOpen('+c+')">'+cTitle+'</span>'
+        + '<input type="range" id="csl_'+c+'" min="0" max="100" value="'+cSum+'" oninput="onCatSlide('+c+',this.value)">'
         + '<input type="number" class="sm-in" id="cpc_'+c+'" min="0" max="100" value="'+cSum+'" onchange="onCatSlide('+c+',this.value)">'
         + '<button type="button" class="pin-btn" onclick="toggleCatOpen('+c+')">'+(st.catOpen[c]?'▾':'▸')+'</button>'
         + '</div>'
@@ -486,7 +671,7 @@ function renderSlidersDOM(){
 function toggleCatOpen(c){ st.catOpen[c]=!st.catOpen[c]; renderSlidersDOM(); recalc(); }
 function toggleSliderView(){
   st.flatView=!st.flatView;
-  el('viewModeBtn').textContent = st.flatView ? 'มุมมอง: แสดงรวมหน้าเดียว' : 'มุมมอง: แยก 4 หมวดพับได้';
+  el('viewModeBtn').textContent = st.flatView ? tr('viewFlat') : tr('viewGrp');
   renderSlidersDOM(); recalc();
 }
 function enableAllAssets(){
@@ -516,7 +701,9 @@ function setCustomModeUI(){
   st.mode='custom';
   var btns=document.querySelectorAll('[data-m]');
   for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
-  el('modeBadge').textContent='Custom (ปรับข้ามหมวด)'; el('stratDesc').innerHTML=STRAT.custom; el('goalRow').style.display='none';
+  el('modeBadge').textContent = isEN() ? 'Custom Weights' : 'Custom (ปรับข้ามหมวด)';
+  el('stratDesc').innerHTML = STRAT_I18N[st.lang].custom;
+  el('goalRow').style.display='none';
 }
 
 function distributeToSet(indices, targetSum){
@@ -589,7 +776,8 @@ function applyLookbackParams(skipSolve){
     var a=ASSETS[i], rawMu=a.mu[st.lb], eqMu=a.mu[LB_EQ];
     var m = shr ? (0.70*rawMu + 0.30*eqMu) : rawMu;
     var s = a.sd[st.lb];
-    if(hdg && !a.thOk){ m -= 1.05; s = Math.max(1.0, s*0.94); }
+    var isDomestic = a.thOk || i===I_MMF || a.id==='reit_th';
+    if(hdg && !isDomestic){ m -= 1.05; s = Math.max(1.0, s*0.94); }
     el('mu_'+i).value = m.toFixed(2);
     el('sd_'+i).value = s.toFixed(2);
   }
@@ -620,10 +808,10 @@ function metrics(w,p){
 
 function solveQP(act,lam,p){
   var k=act.length, w=ASSETS.map(function(){return 0;});
-  if(!k){ w[Z]=1; return w; }
+  if(!k){ w[I_BOND]=1; return w; }
   if(k===1){ w[act[Z]]=1; return w; }
   for(var u=0;u<k;u++) w[act[u]]=1/k;
-  for(var it=0;it<160;it++){
+  for(var it=0;it<180;it++){
     var bI=act[Z], bG=-1e12, gw=0;
     for(var a=0;a<k;a++){
       var i=act[a], cw=0;
@@ -646,10 +834,10 @@ function solveQP(act,lam,p){
 
 function solveRP(act,p){
   var k=act.length, w=ASSETS.map(function(){return 0;});
-  if(!k){ w[Z]=1; return w; }
+  if(!k){ w[I_BOND]=1; return w; }
   var s=0; for(var u=0;u<k;u++){ w[act[u]]=1/p.sd[act[u]]; s+=w[act[u]]; }
   for(var u2=0;u2<k;u2++) w[act[u2]]/=s;
-  for(var it=0;it<170;it++){
+  for(var it=0;it<180;it++){
     var tv=0, rc=ASSETS.map(function(){return 0;});
     for(var a=0;a<k;a++){
       var i=act[a], cw=0;
@@ -706,6 +894,14 @@ function interpEF(ef,key,val){
   return ef[ef.length-1].w;
 }
 
+function updateGoalLabels(){
+  if(st.mode==='target_ret'){
+    el('goalLbl').textContent = isEN() ? 'Target Net Return (% / yr):' : 'ผลตอบแทนสุทธิเป้าหมาย (% ต่อปี):';
+  } else if(st.mode==='target_vol'){
+    el('goalLbl').textContent = isEN() ? 'Max Volatility Ceiling σ (% / yr):' : 'เพดานความผันผวนสูงสุด σ (% ต่อปี):';
+  }
+}
+
 function setMode(m){
   st.mode=m;
   for(var u=0;u<N;u++) st.pin[u]=false;
@@ -714,11 +910,11 @@ function setMode(m){
   for(var i=0;i<btns.length;i++) btns[i].classList.toggle('active',btns[i].getAttribute('data-m')===m);
   var nm={gmv:'Global Min Variance',maxsharpe:'Max Sharpe',riskparity:'Risk Parity',balanced:'Balanced Growth',aggressive:'Aggressive Growth',target_ret:'Target Return',target_vol:'Target Volatility',custom:'Custom'};
   el('modeBadge').textContent=nm[m]||'Custom';
-  el('stratDesc').innerHTML=STRAT[m]||STRAT.custom;
+  el('stratDesc').innerHTML=STRAT_I18N[st.lang][m]||STRAT_I18N[st.lang].custom;
   var p=getP(), f=buildEF(p);
   if(m==='target_ret'||m==='target_vol'){
     el('goalRow').style.display='flex';
-    el('goalLbl').textContent = m==='target_ret' ? 'ผลตอบแทนสุทธิเป้าหมาย (% ต่อปี):' : 'เพดานความผันผวนสูงสุด σ (% ต่อปี):';
+    updateGoalLabels();
     el('goalVal').value = m==='target_ret' ? ((f.gmv.net+f.maxPt.net)*0.55).toFixed(1) : ((f.gmv.vol+f.maxPt.vol)*0.50).toFixed(1);
     solveGoal(); return;
   }
@@ -734,10 +930,10 @@ function setMode(m){
 function solveGoal(){
   var p=getP(), f=buildEF(p), g=parseFloat(el('goalVal').value)||0;
   if(st.mode==='target_ret'){
-    el('goalHint').textContent='(ช่วงที่เป็นไปได้: '+f.gmv.net.toFixed(2)+'% – '+f.maxPt.net.toFixed(2)+'%)';
+    el('goalHint').textContent = (isEN()?'(Feasible range: ':'(ช่วงที่เป็นไปได้: ')+f.gmv.net.toFixed(2)+'% – '+f.maxPt.net.toFixed(2)+'%)';
     setWUI(interpEF(f.ef,'net',g));
   } else if(st.mode==='target_vol'){
-    el('goalHint').textContent='(ช่วง σ ต่ำสุด–สูงสุด: '+f.gmv.vol.toFixed(2)+'% – '+f.maxPt.vol.toFixed(2)+'%)';
+    el('goalHint').textContent = (isEN()?'(Min–Max σ range: ':'(ช่วง σ ต่ำสุด–สูงสุด: ')+f.gmv.vol.toFixed(2)+'% – '+f.maxPt.vol.toFixed(2)+'%)';
     setWUI(interpEF(f.ef,'vol',g));
   }
   recalc();
@@ -767,8 +963,8 @@ function setBucket(b){
 
 function onDivPref(){
   var isD=el('divPref').value==='div';
-  el('dv_0').value=isD?'2.0':'0.0'; el('dv_2').value=isD?'3.6':'0.0';
-  if(el('shopMode').value==='eclass') el('tr_2').value=isD?'0.14':'0.64';
+  for(var i=0;i<N;i++) if(ASSETS[i].thOk) el('dv_'+i).value = (isD ? ASSETS[i].dvP : 0).toFixed(1);
+  if(el('shopMode').value==='eclass') el('tr_'+I_THEQ).value = isD ? '0.14' : '0.64';
   if(st.mode!=='custom') setMode(st.mode); else recalc();
 }
 
@@ -781,7 +977,7 @@ function resetDefaults(){
 
 function onParamEdit(){ if(st.mode!=='custom') setMode(st.mode); else recalc(); }
 function onShopMode(){ el('brokerWrap').style.display=(el('shopMode').value==='broker'?'block':'none'); recalc(); }
-function clrEx(){ for(var i=0;i<N;i++){ el('sw_'+i).value=0; el('lk_'+i).value=0; } recalc(); }
+function clrEx(){ for(var i=0;i<N;i++){ el('sw_'+i).value=0; el('lk_'+i).value=0; } renderExVisibility(); recalc(); }
 
 function calcTax(net){
   var tax=0, pv=0, mg=0;
@@ -792,20 +988,24 @@ function calcTax(net){
 }
 
 function recalc(){
+  var en=isEN(), unit=ccy();
   var inc=nv('inc'), age=Math.max(20,Math.min(80,nv('age')||35)), ded=nv('ded'), pvd=nv('pvd'), rawB=nv('bud');
   var rawE=Math.min(inc*0.30,300000), rawR=Math.max(0,Math.min(inc*0.30,500000-pvd));
   var eMax=st.bucket==='rmf'?0:rawE, rMax=st.bucket==='esg'?0:rawR, totQ=eMax+rMax, bud=Math.min(rawB,totQ);
-  el('capHint').textContent = rawB>totQ ? 'จำกัดตามสิทธิภาษี '+fmt(totQ)+' บ.' : 'สิทธิรวม '+fmt(totQ)+' บ.';
-  var rWait=Math.max(5,55-age), uEsg=2574, uRmf=2569+rWait;
-  el('rmfLock').textContent = age>=50 ? 'ล็อก 5 ปีเต็ม (เท่า ThaiESG)' : 'ล็อกถึงอายุ 55 (~'+rWait+' ปี)';
+  el('capHint').textContent = rawB>totQ ? (en?'Capped at ':'จำกัดตามสิทธิ ')+fmt(totQ)+unit : (en?'Total Quota ':'สิทธิรวม ')+fmt(totQ)+unit;
+
+  var rWait=Math.max(5,55-age);
+  var uEsgTxt = en ? '2031 (5 Yrs)' : 'พ.ศ. 2574 (5 ปี)';
+  var uRmfTxt = en ? String(2026+rWait) : 'พ.ศ. '+String(2569+rWait);
+  el('rmfLock').textContent = age>=50 ? (en?'5-Yr Lock (same as ThaiESG)':'ล็อก 5 ปีเต็ม (เท่า ThaiESG)') : (en?'Lock to Age 55 (~'+rWait+' Yrs)':'ล็อกถึงอายุ 55 (~'+rWait+' ปี)');
 
   var sw=[], lk=[], ex=[], swTot=0, lkTot=0;
   for(var i=0;i<N;i++){ sw[i]=nv('sw_'+i); lk[i]=nv('lk_'+i); ex[i]=sw[i]+lk[i]; swTot+=sw[i]; lkTot+=lk[i]; }
   var exTot=swTot+lkTot, postTot=exTot+bud;
-  el('sumSw').textContent=fmt(swTot); el('sumLk').textContent=fmt(lkTot); el('sumAll').textContent=fmt(postTot);
+  el('sumSw').textContent=fmt(swTot)+unit; el('sumLk').textContent=fmt(lkTot)+unit; el('sumAll').textContent=fmt(postTot)+unit;
 
   var wS=st.w.reduce(function(a,b){return a+b;},0);
-  var wT=wS>0?st.w.map(function(x){return x/wS;}):ASSETS.map(function(_,idx){return idx===0?1:0;});
+  var wT=wS>0?st.w.map(function(x){return x/wS;}):ASSETS.map(function(_,idx){return idx===I_BOND?1:0;});
   var allowSw=el('allowSwitch').checked && swTot>0;
   var flr=allowSw?lk.slice():ex.slice();
   var need=wT.map(function(w,idx){ return Math.max(0,w*postTot-flr[idx]); });
@@ -813,55 +1013,71 @@ function recalc(){
   var tAdd=nSum>0?need.map(function(n){return n/nSum*pool;}):wT.map(function(w){return w*pool;});
 
   var buyE=ASSETS.map(function(){return 0;}), buyR=ASSETS.map(function(){return 0;}), newSw=sw.slice(), note='';
+  var thNeed=0, fgNeed=0;
+  for(var q=0;q<N;q++){ if(ASSETS[q].thOk) thNeed+=tAdd[q]; else fgNeed+=tAdd[q]; }
+
   if(el('prioMode').value==='unlock' && age<50 && eMax>0 && st.bucket==='both'){
-    var eA=Math.min(bud,eMax), rA=Math.min(Math.max(0,bud-eA),rMax), thP=tAdd[I_BOND]+tAdd[I_THEQ];
-    buyE[I_BOND]=thP>0?eA*(tAdd[I_BOND]/thP):eA*0.6; buyE[I_THEQ]=thP>0?eA*(tAdd[I_THEQ]/thP):eA*0.4;
+    var eA=Math.min(bud,eMax), rA=Math.min(Math.max(0,bud-eA),rMax);
+    if(thNeed>0){ for(var t1=0;t1<N;t1++) if(ASSETS[t1].thOk) buyE[t1]=eA*(tAdd[t1]/thNeed); }
+    else { buyE[I_BOND]=eA*0.60; buyE[I_THEQ]=eA*0.40; }
     var remN=tAdd.map(function(t,k){return Math.max(0,t-buyE[k]);});
-    var fgN=0; for(var f1=0;f1<N;f1++) if(!ASSETS[f1].thOk) fgN+=remN[f1];
-    if(fgN>0){ for(var f2=0;f2<N;f2++) if(!ASSETS[f2].thOk) buyR[f2]=rA*(remN[f2]/fgN); }
+    var fgRem=0; for(var f1=0;f1<N;f1++) if(!ASSETS[f1].thOk) fgRem+=remN[f1];
+    if(fgRem>0){ for(var f2=0;f2<N;f2++) if(!ASSETS[f2].thOk) buyR[f2]=rA*(remN[f2]/fgRem); }
     else { var rsAll=remN.reduce(function(a,b){return a+b;},0); if(rsAll>0) for(var f3=0;f3<N;f3++) buyR[f3]=rA*(remN[f3]/rsAll); }
     if(allowSw){
       var af=tAdd.map(function(t,k){return Math.max(0,t-buyE[k]-buyR[k]);}), afS=af.reduce(function(a,b){return a+b;},0);
       newSw=afS>0?af.map(function(x){return x/afS*swTot;}):wT.map(function(w){return w*swTot;});
     }
-    note='โหมดปลดล็อกไว (อายุ '+age+' ปี): เติมถัง ThaiESG (ขายได้ปี '+uEsg+') ก่อน '+fmt(eA)+' บ. และส่วนที่เหลือลง RMF '+fmt(rA)+' บ.';
+    note = en ? 'Fastest-Unlock Priority (Age '+age+'): Fills ThaiESG (5-yr lock, unlock 2031) first ('+fmt(eA)+' THB), then allocates remaining '+fmt(rA)+' THB to RMF.'
+              : 'โหมดปลดล็อกไว (อายุ '+age+' ปี): เติมถัง ThaiESG (ขายได้ปี 2574) ก่อน '+fmt(eA)+' บ. และส่วนที่เหลือลง RMF '+fmt(rA)+' บ.';
   } else {
-    var fgTot=0; for(var g1=0;g1<N;g1++) if(!ASSETS[g1].thOk) fgTot+=tAdd[g1];
-    var rForFg=Math.min(bud,rMax,Math.min(fgTot,rMax+(allowSw?swTot:0)));
-    if(fgTot>0){ for(var g2=0;g2<N;g2++) if(!ASSETS[g2].thOk) buyR[g2]=rForFg*(tAdd[g2]/fgTot); }
-    var remB=Math.max(0,bud-rForFg), thN=tAdd[I_BOND]+tAdd[I_THEQ], eAl=Math.min(remB,eMax);
-    buyE[I_BOND]=thN>0?eAl*(tAdd[I_BOND]/thN):eAl*0.65; buyE[I_THEQ]=thN>0?eAl*(tAdd[I_THEQ]/thN):eAl*0.35;
+    var rForFg=Math.min(bud,rMax,Math.min(fgNeed,rMax+(allowSw?swTot:0)));
+    if(fgNeed>0){ for(var g2=0;g2<N;g2++) if(!ASSETS[g2].thOk) buyR[g2]=rForFg*(tAdd[g2]/fgNeed); }
+    var remB=Math.max(0,bud-rForFg), eAl=Math.min(remB,eMax);
+    if(thNeed>0){ for(var t2=0;t2<N;t2++) if(ASSETS[t2].thOk) buyE[t2]=eAl*(tAdd[t2]/thNeed); }
+    else { buyE[I_BOND]=eAl*0.65; buyE[I_THEQ]=eAl*0.35; }
     var spR=Math.min(Math.max(0,remB-eAl),Math.max(0,rMax-rForFg));
-    if(spR>0){ if(thN>0){ buyR[I_BOND]+=spR*(tAdd[I_BOND]/thN); buyR[I_THEQ]+=spR*(tAdd[I_THEQ]/thN); } else buyR[I_BOND]+=spR; }
+    if(spR>0){
+      if(thNeed>0){ for(var t3=0;t3<N;t3++) if(ASSETS[t3].thOk) buyR[t3]+=spR*(tAdd[t3]/thNeed); }
+      else buyR[I_BOND]+=spR;
+    }
     if(allowSw){
       var af2=tAdd.map(function(t,k){return Math.max(0,t-buyE[k]-buyR[k]);}), afS2=af2.reduce(function(a,b){return a+b;},0);
       newSw=afS2>0?af2.map(function(x){return x/afS2*swTot;}):wT.map(function(w){return w*swTot;});
     }
-    note = st.bucket==='esg' ? 'โหมดเฉพาะ ThaiESG: เงินซื้อใหม่ลงตราสารหนี้ไทยและหุ้นไทย ESG ล้วนตามเกณฑ์ลดหย่อนภาษี' : 'เฉพาะกองทุนลดหย่อนภาษี 100%: ใช้โควตา RMF สำหรับหุ้นต่างประเทศ/ธีม/โภคภัณฑ์ และใช้ ThaiESG สำหรับตราสารหนี้/หุ้นไทย';
+    note = st.bucket==='esg'
+      ? (en?'ThaiESG-Only Mode: New purchases are restricted to Thai ESG Bonds and Thai ESG Equities per SEC rules.':'โหมดเฉพาะ ThaiESG: เงินซื้อใหม่ลงตราสารหนี้ไทยและหุ้นไทย ESG ตามเกณฑ์ลดหย่อนภาษี')
+      : (en?'Smart Asset Location: Reserves RMF quota for non-Thai/global/country/thematic/commodity classes and places Thai ESG assets in ThaiESG.':'จัดวางถังภาษีอัตโนมัติ: ใช้โควตา RMF สำหรับสินทรัพย์ต่างประเทศ/รายประเทศ/ธีม/โภคภัณฑ์ และใช้ ThaiESG สำหรับตราสารหนี้และหุ้นไทย ESG');
   }
 
   var eUse=buyE.reduce(function(a,b){return a+b;},0), rUse=buyR.reduce(function(a,b){return a+b;},0), inv=eUse+rUse;
-  el('qEsg').textContent=fmt(eUse)+' / '+fmt(rawE)+' บ.'; el('bEsg').style.width=(rawE>0?Math.min(100,eUse/rawE*100):0)+'%';
-  el('qRmf').textContent=fmt(rUse)+' / '+fmt(rawR)+' บ.'; el('bRmf').style.width=(rawR>0?Math.min(100,rUse/rawR*100):0)+'%';
+  el('qEsg').textContent=fmt(eUse)+' / '+fmt(rawE)+unit; el('bEsg').style.width=(rawE>0?Math.min(100,eUse/rawE*100):0)+'%';
+  el('qRmf').textContent=fmt(rUse)+' / '+fmt(rawR)+unit; el('bRmf').style.width=(rawR>0?Math.min(100,rUse/rawR*100):0)+'%';
 
   var nb0=Math.max(0,inc-ded-pvd), t0=calcTax(nb0), t1=calcTax(Math.max(0,nb0-inv)), tSav=Math.max(0,t0.tax-t1.tax);
   el('kTax').textContent=fmt(tSav)+' ฿';
-  el('kTaxSub').textContent='ฐานสูงสุด '+(t0.mg*100).toFixed(0)+'% (เฉลี่ยคืน '+(inv>0?tSav/inv*100:0).toFixed(1)+'%)';
+  el('kTaxSub').textContent = en ? 'Top Bracket '+(t0.mg*100).toFixed(0)+'% (Eff. '+(inv>0?tSav/inv*100:0).toFixed(1)+'%)' : 'ฐานสูงสุด '+(t0.mg*100).toFixed(0)+'% (เฉลี่ยคืน '+(inv>0?tSav/inv*100:0).toFixed(1)+'%)';
 
   var p=getP(), f=buildEF(p), postV=[], pSum=0;
   for(var k=0;k<N;k++){ postV[k]=lk[k]+newSw[k]+buyE[k]+buyR[k]; pSum+=postV[k]; }
   var sAct=metrics(pSum>0?postV.map(function(x){return x/pSum;}):wT,p), sTgt=metrics(wT,p), sEx=exTot>0?metrics(ex.map(function(x){return x/exTot;}),p):null;
   for(var rIdx=0;rIdx<N;rIdx++) if(el('rc_'+rIdx)) el('rc_'+rIdx).textContent='Risk '+sTgt.rc[rIdx].toFixed(1)+'%';
 
-  var isD=el('divPref').value==='div';
-  var gDiv=isD?(postV[I_BOND]*(p.dv[I_BOND]/100)+postV[I_THEQ]*(p.dv[I_THEQ]/100)):0, nDiv=gDiv*0.90;
-  el('kNet').textContent=sAct.net.toFixed(2)+'%'; el('kGross').textContent='ก่อนหักค่าใช้จ่าย '+sAct.gross.toFixed(2)+'%';
-  el('kVol').textContent=sAct.vol.toFixed(2)+'%'; el('kRange').textContent='กรอบ 1 ปี: '+(sAct.net-sAct.vol).toFixed(1)+'% ถึง +'+(sAct.net+sAct.vol).toFixed(1)+'%';
-  el('kShp').textContent=sAct.shp.toFixed(2); el('kTgtShp').textContent='เป้าที่เลือก: Sharpe '+sTgt.shp.toFixed(2);
-  el('kDiv').textContent=fmt(nDiv)+' ฿'; el('kDivSub').textContent=isD?'ก่อนหักภาษี 10%: '+fmt(gDiv)+' บ./ปี':'โหมดสะสมมูลค่า (RMF ไม่ปันผล)';
+  var isD=el('divPref').value==='div', gDiv=0;
+  if(isD){ for(var di=0;di<N;di++) if(ASSETS[di].thOk) gDiv += postV[di]*(p.dv[di]/100); }
+  var nDiv=gDiv*0.90;
+
+  el('kNet').textContent=sAct.net.toFixed(2)+'%';
+  el('kGross').textContent = (en?'Gross Return ':'ก่อนหักค่าใช้จ่าย ')+sAct.gross.toFixed(2)+'%';
+  el('kVol').textContent=sAct.vol.toFixed(2)+'%';
+  el('kRange').textContent = (en?'1Y Band: ':'กรอบ 1 ปี: ')+(sAct.net-sAct.vol).toFixed(1)+'% ~ +'+(sAct.net+sAct.vol).toFixed(1)+'%';
+  el('kShp').textContent=sAct.shp.toFixed(2);
+  el('kTgtShp').textContent = (en?'Target Sharpe: ':'เป้าที่เลือก: Sharpe ')+sTgt.shp.toFixed(2);
+  el('kDiv').textContent=fmt(nDiv)+' ฿';
+  el('kDivSub').textContent = isD ? ((en?'Gross Div: ':'ก่อนหักภาษี 10%: ')+fmt(gDiv)+unit+'/yr') : (en?'Accumulating Mode (RMF pays no div)':'โหมดสะสมมูลค่า (RMF ไม่ปันผล)');
   el('rGross').textContent=sAct.gross.toFixed(2)+'%'; el('rTer').textContent='-'+sAct.ter.toFixed(2)+'%';
   el('rDivTax').textContent='-'+sAct.divTax.toFixed(2)+'%'; el('rNet').textContent=sAct.net.toFixed(2)+'%';
-  el('fee5YrBadge').textContent='ต้นทุนค่าธรรมเนียม 5 ปีประมาณ: '+fmt(pSum*(sAct.ter/100)*5)+' บ.';
+  el('fee5YrBadge').textContent = (en?'Est. 5-Yr Cumulative Fee: ':'ต้นทุนค่าธรรมเนียม 5 ปีประมาณ: ')+fmt(pSum*(sAct.ter/100)*5)+unit;
 
   var rule=el('rebRule').value, drCnt=0, swH='';
   for(var dIdx=0;dIdx<N;dIdx++){
@@ -871,28 +1087,34 @@ function recalc(){
     if(trig) drCnt++;
     var dlt=newSw[dIdx]-sw[dIdx];
     if(ex[dIdx]>0 || tgtP>0.2 || Math.abs(dlt)>50){
-      var bdg = exTot===0 ? '<span class="bdg b-ok">พอร์ตใหม่</span>' : (trig ? '<span class="bdg b-err">เตือน Rebalance ('+(df>0?'+':'')+df.toFixed(1)+'%)</span>' : '<span class="bdg b-ok">ปกติ (±'+lim.toFixed(1)+'%)</span>');
-      var stx = !allowSw ? '<span style="color:var(--mut)">ปิดสับเปลี่ยน</span>' : (Math.abs(dlt)<100 ? '<span style="color:var(--mut)">คงเดิม</span>' : (dlt>0 ? '<b style="color:var(--ok)">สับเข้า +'+fmt(dlt)+' บ.</b>' : '<b style="color:var(--err)">สับออก '+fmt(dlt)+' บ.</b>'));
-      swH += '<tr><td><span class="dot" style="background:'+ASSETS[dIdx].col+'"></span><b>'+ASSETS[dIdx].short+'</b></td><td class="num">'+fmt(ex[dIdx])+'</td><td class="num">'+curP.toFixed(1)+'%</td><td class="num">'+tgtP.toFixed(1)+'%</td><td>'+bdg+'</td><td class="num">'+stx+'</td></tr>';
+      var bdg = exTot===0 ? '<span class="bdg b-ok">'+(en?'New Portfolio':'พอร์ตใหม่')+'</span>'
+        : (trig ? '<span class="bdg b-err">'+(en?'Rebalance (':'เตือน Rebalance (')+(df>0?'+':'')+df.toFixed(1)+'%)</span>' : '<span class="bdg b-ok">'+(en?'Within ±':'ปกติ (±')+lim.toFixed(1)+'%'+(en?'':')')+'</span>');
+      var stx = !allowSw ? '<span style="color:var(--mut)">'+(en?'Switch Off':'ปิดสับเปลี่ยน')+'</span>'
+        : (Math.abs(dlt)<100 ? '<span style="color:var(--mut)">'+(en?'Hold':'คงเดิม')+'</span>'
+        : (dlt>0 ? '<b style="color:var(--ok)">'+(en?'Switch In +':'สับเข้า +')+fmt(dlt)+unit+'</b>' : '<b style="color:var(--err)">'+(en?'Switch Out ':'สับออก ')+fmt(dlt)+unit+'</b>'));
+      swH += '<tr><td><span class="dot" style="background:'+ASSETS[dIdx].col+'"></span><b>'+aLbl(dIdx)+'</b></td><td class="num">'+fmt(ex[dIdx])+'</td><td class="num">'+curP.toFixed(1)+'%</td><td class="num">'+tgtP.toFixed(1)+'%</td><td>'+bdg+'</td><td class="num">'+stx+'</td></tr>';
     }
   }
   el('switchBody').innerHTML=swH;
-  el('rebSummary').innerHTML = exTot===0 ? 'ยังไม่ได้กรอกพอร์ตเดิม — บันทึกพอร์ตไว้เพื่อกลับมาตรวจสัญญาณ Rebalance ในอนาคตได้ทันที' : (drCnt>0 ? '⚠️ <b>พบ '+drCnt+' สินทรัพย์หลุดกรอบมาตรฐาน:</b> แนะนำปรับสัดส่วนผ่านตาราง 6A และเติมเงินใหม่ตามตาราง 6B' : '✅ <b>พอร์ตเดิมอยู่ในกรอบปกติ:</b> ใช้เงินซื้อใหม่เติมตามตาราง 6B ได้เลย');
+  el('rebSummary').innerHTML = exTot===0
+    ? (en?'No existing holdings entered — enter any of the 32 classes above to check drift and rebalance paths.':'ยังไม่ได้กรอกพอร์ตเดิม — กรอกมูลค่าใน 32 หมวดย่อยด้านบนเพื่อตรวจจับสัญญาณ Rebalance ได้ทันที')
+    : (drCnt>0 ? (en?'⚠️ <b>'+drCnt+' asset class(es) breached rebalance bands:</b> Use Table 6A tax-free switches + Table 6B new purchases.':'⚠️ <b>พบ '+drCnt+' หมวดสินทรัพย์หลุดกรอบมาตรฐาน:</b> แนะนำสับเปลี่ยนภายใน SSF/PVD ตามตาราง 6A ควบคู่ซื้อใหม่ตามตาราง 6B')
+               : (en?'✅ <b>Existing portfolio is within target bands:</b> Simply deploy new cash via Table 6B below.':'✅ <b>พอร์ตเดิมอยู่ในกรอบปกติ:</b> ใช้เงินซื้อใหม่เติมตามตาราง 6B ได้เลย'));
 
   drawChart(f,p,sEx,sAct,sTgt);
-  renderShop(buyE,buyR,inv,uEsg,uRmf,p);
+  renderShop(buyE,buyR,inv,uEsgTxt,uRmfTxt,p);
   el('allocNote').textContent=note;
 }
 
 function getFund(bkt,idx,p){
-  var sm=el('shopMode').value, isD=el('divPref').value==='div', a=ASSETS[idx], key=bkt+'_'+idx;
+  var sm=el('shopMode').value, isD=el('divPref').value==='div', a=ASSETS[idx], key=bkt+'_'+a.id;
   if(sm==='custom'){
-    if(!st.cust[key]) st.cust[key]={n:(bkt==='esg'?(isD&&a.f.od?a.f.od:a.f.o):(a.f.rmf||a.f.o)), t:p.ter[idx], dv:(bkt==='esg'&&isD?a.dvP:0)};
+    if(!st.cust[key]) st.cust[key]={n:(bkt==='esg'?(isD&&a.f.ediv?a.f.ediv:a.f.o):(a.f.rmf||a.f.o)), t:p.ter[idx], dv:(bkt==='esg'&&isD?a.dvP:0)};
     return {n:st.cust[key].n, t:st.cust[key].t, dv:st.cust[key].dv, key:key, ed:true};
   }
   var bkMap={open:'o',kbank:'k',scb:'s',bbl:'b',ks:'ks'};
   var brk = sm==='eclass' ? 'e' : bkMap[el('brokerSel').value];
-  var nm = bkt==='esg' ? (isD && idx===I_THEQ ? (brk==='e'?a.f.ed:(a.f.od||a.f[brk])) : a.f[brk]) : (a.f.rmf && idx<=I_THEQ ? a.f.rmf : a.f[brk]);
+  var nm = bkt==='esg' ? (isD && a.f.ediv ? a.f.ediv : a.f[brk]) : (a.f.rmf && a.thOk ? a.f.rmf : a.f[brk]);
   return {n:nm||a.f.o, t:p.ter[idx], dv:(bkt==='esg'&&isD?a.dvP:0), key:key, ed:false};
 }
 
@@ -903,25 +1125,26 @@ function updCust(key,fld,val,idx){
   else if(fld==='dv'){ st.cust[key].dv=Math.max(0,parseFloat(val)||0); el('dv_'+idx).value=st.cust[key].dv.toFixed(1); recalc(); }
 }
 
-function renderShop(buyE,buyR,inv,uEsg,uRmf,p){
-  var rows=[];
-  for(var i=0;i<N;i++) if(Math.round(buyE[i])>0) rows.push({b:'ThaiESG',c:'b-esg',i:i,amt:buyE[i],u:'พ.ศ. '+uEsg+' (5 ปี)',f:getFund('esg',i,p)});
-  for(var j=0;j<N;j++) if(Math.round(buyR[j])>0) rows.push({b:'RMF',c:'b-rmf',i:j,amt:buyR[j],u:'พ.ศ. '+uRmf,f:getFund('rmf',j,p)});
-  if(!rows.length){ el('shopBody').innerHTML='<tr><td colspan="7" style="text-align:center;padding:16px;color:var(--mut)">ไม่มียอดสั่งซื้อใหม่</td></tr>'; return; }
+function renderShop(buyE,buyR,inv,uEsgTxt,uRmfTxt,p){
+  var en=isEN(), unit=ccy(), rows=[];
+  for(var i=0;i<N;i++) if(Math.round(buyE[i])>0) rows.push({b:'ThaiESG',c:'b-esg',i:i,amt:buyE[i],u:uEsgTxt,f:getFund('esg',i,p)});
+  for(var j=0;j<N;j++) if(Math.round(buyR[j])>0) rows.push({b:'RMF',c:'b-rmf',i:j,amt:buyR[j],u:uRmfTxt,f:getFund('rmf',j,p)});
+  if(!rows.length){ el('shopBody').innerHTML='<tr><td colspan="7" style="text-align:center;padding:16px;color:var(--mut)">'+(en?'No new purchase orders (check budget or remaining tax quota)':'ไม่มียอดสั่งซื้อใหม่')+'</td></tr>'; return; }
   var totD=0, h='';
   for(var k=0;k<rows.length;k++){
     var r=rows[k], dNet=r.b==='ThaiESG'?r.amt*(r.f.dv/100)*0.90:0; totD+=dNet;
     var fc = r.f.ed ? '<input type="text" value="'+esc(r.f.n)+'" onchange="updCust(\''+r.f.key+'\',\'n\',this.value,'+r.i+')" style="font-weight:600">' : '<b>'+esc(r.f.n)+'</b>';
     var tc = r.f.ed ? '<input type="number" class="sm-in" value="'+r.f.t.toFixed(2)+'" step="0.05" onchange="updCust(\''+r.f.key+'\',\'t\',this.value,'+r.i+')">' : r.f.t.toFixed(2)+'%';
-    var dc = r.b==='RMF' ? '<span style="color:var(--mut)">ไม่ปันผล</span>' : (r.f.ed ? '<input type="number" class="sm-in" value="'+r.f.dv.toFixed(1)+'" step="0.2" onchange="updCust(\''+r.f.key+'\',\'dv\',this.value,'+r.i+')">%' : (dNet>0?fmt(dNet)+' บ.':'สะสมมูลค่า'));
-    h += '<tr><td><span class="bdg '+r.c+'">'+r.b+'</span></td><td><span class="dot" style="background:'+ASSETS[r.i].col+'"></span><b>'+ASSETS[r.i].short+'</b></td><td>'+fc+'</td><td class="num">'+tc+'</td><td class="num">'+dc+'</td><td class="num"><b>'+fmt(r.amt)+'</b></td><td>'+r.u+'</td></tr>';
+    var dc = r.b==='RMF' ? '<span style="color:var(--mut)">'+(en?'No Div':'ไม่ปันผล')+'</span>'
+      : (r.f.ed ? '<input type="number" class="sm-in" value="'+r.f.dv.toFixed(1)+'" step="0.2" onchange="updCust(\''+r.f.key+'\',\'dv\',this.value,'+r.i+')">%' : (dNet>0?fmt(dNet)+unit:(en?'Accumulating':'สะสมมูลค่า')));
+    h += '<tr><td><span class="bdg '+r.c+'">'+r.b+'</span></td><td><span class="dot" style="background:'+ASSETS[r.i].col+'"></span><b>'+aLbl(r.i)+'</b></td><td>'+fc+'</td><td class="num">'+tc+'</td><td class="num">'+dc+'</td><td class="num"><b>'+fmt(r.amt)+'</b></td><td>'+r.u+'</td></tr>';
   }
-  el('shopBody').innerHTML = h + '<tr class="tot"><td colspan="4">รวมยอดสั่งซื้อกองทุนลดหย่อนภาษีปี 2569</td><td class="num">'+(totD>0?fmt(totD)+' บ./ปี':'')+'</td><td class="num" style="color:var(--esg);font-size:13.5px">'+fmt(inv)+' บาท</td><td></td></tr>';
+  el('shopBody').innerHTML = h + '<tr class="tot"><td colspan="4">'+(en?'Total Tax-Deductible Buy Orders (Tax Year 2026)':'รวมยอดสั่งซื้อกองทุนลดหย่อนภาษีปี 2569')+'</td><td class="num">'+(totD>0?fmt(totD)+unit+'/yr':'')+'</td><td class="num" style="color:var(--esg);font-size:13.5px">'+fmt(inv)+(en?' THB':' บาท')+'</td><td></td></tr>';
 }
 
 function drawChart(f,p,sEx,sAct,sTgt){
-  var svg=el('efSvg'), tt=el('chartTT'), W=720, H=330, L=58, R=24, T=22, B=44, pw=W-L-R, ph=H-T-B;
-  var aPts=f.act.map(function(i){ return {vol:p.sd[i],net:p.muN[i],gross:p.muG[i],shp:(p.muN[i]-p.rf)/p.sd[i],lbl:ASSETS[i].short,col:ASSETS[i].col}; });
+  var en=isEN(), svg=el('efSvg'), tt=el('chartTT'), W=720, H=330, L=58, R=24, T=22, B=44, pw=W-L-R, ph=H-T-B;
+  var aPts=f.act.map(function(i){ return {vol:p.sd[i],net:p.muN[i],gross:p.muG[i],shp:(p.muN[i]-p.rf)/p.sd[i],lbl:aLbl(i),col:ASSETS[i].col}; });
   var all=f.ef.concat(f.esg,Array.of(sAct,sTgt),aPts,sEx?Array.of(sEx):Array());
   var x0=0, x1=Math.max(16,Math.ceil(Math.max.apply(null,all.map(function(q){return q.vol;}))+1.5));
   var y0=Math.min(-2,Math.floor(Math.min.apply(null,all.map(function(q){return q.net;}).concat(Array.of(p.rf)))-0.5));
@@ -935,31 +1158,33 @@ function drawChart(f,p,sEx,sAct,sTgt){
   for(var i=0;i<=5;i++){ var vy=y0+(y1-y0)*i/5, py=sy(vy); h+='<line x1="'+L+'" y1="'+py+'" x2="'+(W-R)+'" y2="'+py+'" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="'+(L-8)+'" y="'+(py+4)+'" text-anchor="end" font-size="11" fill="#475569">'+vy.toFixed(1)+'%</text>'; }
   for(var j=0;j<=6;j++){ var vx=x0+(x1-x0)*j/6, px=sx(vx); h+='<line x1="'+px+'" y1="'+T+'" x2="'+px+'" y2="'+(H-B)+'" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="'+px+'" y="'+(H-B+16)+'" text-anchor="middle" font-size="11" fill="#475569">'+vx.toFixed(1)+'%</text>'; }
   h += '<rect x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="#cbd5e1"/>';
-  h += '<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">แกน X: ความผันผวนต่อปี — Annualized Volatility (σ, % ต่อปี)</text>';
-  h += '<text x="15" y="'+(T+ph/2)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" transform="rotate(-90 15 '+(T+ph/2)+')">แกน Y: ผลตอบแทนคาดหวังสุทธิ (Net μ, % ต่อปี)</text>';
+  h += '<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">'+tr('axisX')+'</text>';
+  h += '<text x="15" y="'+(T+ph/2)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" transform="rotate(-90 15 '+(T+ph/2)+')">'+tr('axisY')+'</text>';
   if(f.best.shp>0){ var cx=x1*0.92, cy=Math.min(y1,p.rf+f.best.shp*cx); h+='<line x1="'+sx(0)+'" y1="'+sy(p.rf)+'" x2="'+sx(cx)+'" y2="'+sy(cy)+'" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6,4"/><circle cx="'+sx(0)+'" cy="'+sy(p.rf)+'" r="4" fill="#475569"/><text x="'+(sx(0)+6)+'" y="'+(sy(p.rf)-4)+'" font-size="10" fill="#475569">Rf '+p.rf.toFixed(1)+'%</text>'; }
   h += '<path d="'+f.esg.map(function(q,idx){return (idx?'L':'M')+sx(q.vol).toFixed(1)+','+sy(q.net).toFixed(1);}).join(' ')+'" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>';
   h += '<path d="'+f.ef.map(function(q,idx){return (idx?'L':'M')+sx(q.vol).toFixed(1)+','+sy(q.net).toFixed(1);}).join(' ')+'" fill="none" stroke="#0f766e" stroke-width="3"/>';
+  var showTxt = aPts.length <= 12;
   for(var a=0;a<aPts.length;a++){
     var ap=aPts[a];
-    h += '<circle class="pt" cx="'+sx(ap.vol)+'" cy="'+sy(ap.net)+'" r="4.5" fill="'+ap.col+'" data-l="'+ap.lbl+'" data-n="'+ap.net.toFixed(2)+'" data-g="'+ap.gross.toFixed(2)+'" data-v="'+ap.vol.toFixed(2)+'" data-s="'+ap.shp.toFixed(2)+'"/><text x="'+(sx(ap.vol)+6)+'" y="'+(sy(ap.net)+3)+'" font-size="10" fill="#475569">'+ap.lbl+'</text>';
+    h += '<circle class="pt" cx="'+sx(ap.vol)+'" cy="'+sy(ap.net)+'" r="4.3" fill="'+ap.col+'" data-l="'+esc(ap.lbl)+'" data-n="'+ap.net.toFixed(2)+'" data-g="'+ap.gross.toFixed(2)+'" data-v="'+ap.vol.toFixed(2)+'" data-s="'+ap.shp.toFixed(2)+'"/>';
+    if(showTxt) h += '<text x="'+(sx(ap.vol)+6)+'" y="'+(sy(ap.net)+3)+'" font-size="9.5" fill="#475569">'+esc(ap.lbl)+'</text>';
   }
   if(sEx){
-    h += '<line x1="'+sx(sEx.vol)+'" y1="'+sy(sEx.net)+'" x2="'+sx(sAct.vol)+'" y2="'+sy(sAct.net)+'" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>';
-    h += '<circle class="pt" cx="'+sx(sEx.vol)+'" cy="'+sy(sEx.net)+'" r="6" fill="#64748b" stroke="#fff" stroke-width="2" data-l="พอร์ตเดิมก่อนปรับ" data-n="'+sEx.net.toFixed(2)+'" data-g="'+sEx.gross.toFixed(2)+'" data-v="'+sEx.vol.toFixed(2)+'" data-s="'+sEx.shp.toFixed(2)+'"/>';
+    h += '<line x1="'+sx(sEx.vol)+'" y1="'+sy(sEx.net)}" x2="'+sx(sAct.vol)+'" y2="'+sy(sAct.net)+'" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>'.replace('}"','"');
+    h += '<circle class="pt" cx="'+sx(sEx.vol)+'" cy="'+sy(sEx.net)+'" r="6" fill="#64748b" stroke="#fff" stroke-width="2" data-l="'+(en?'Existing Portfolio':'พอร์ตเดิมก่อนปรับ')+'" data-n="'+sEx.net.toFixed(2)+'" data-g="'+sEx.gross.toFixed(2)+'" data-v="'+sEx.vol.toFixed(2)+'" data-s="'+sEx.shp.toFixed(2)+'"/>';
   }
-  h += '<circle class="pt" cx="'+sx(sTgt.vol)+'" cy="'+sy(sTgt.net)+'" r="6.5" fill="#1d4ed8" stroke="#fff" stroke-width="2" data-l="สัดส่วนเป้าหมาย" data-n="'+sTgt.net.toFixed(2)+'" data-g="'+sTgt.gross.toFixed(2)+'" data-v="'+sTgt.vol.toFixed(2)+'" data-s="'+sTgt.shp.toFixed(2)+'"/>';
-  h += '<circle class="pt" cx="'+sx(sAct.vol)+'" cy="'+sy(sAct.net)+'" r="7.5" fill="#d97706" stroke="#fff" stroke-width="2" data-l="พอร์ตรวมหลังจัดจริง" data-n="'+sAct.net.toFixed(2)+'" data-g="'+sAct.gross.toFixed(2)+'" data-v="'+sAct.vol.toFixed(2)+'" data-s="'+sAct.shp.toFixed(2)+'"/>';
-  h += '<text x="'+Math.min(W-135,sx(sAct.vol)+9)+'" y="'+Math.max(T+14,sy(sAct.net)-8)+'" font-size="11" font-weight="700" fill="#b45309">หลังจัด ('+sAct.net.toFixed(2)+'%)</text>';
+  h += '<circle class="pt" cx="'+sx(sTgt.vol)+'" cy="'+sy(sTgt.net)+'" r="6.5" fill="#1d4ed8" stroke="#fff" stroke-width="2" data-l="'+(en?'Target Allocation':'สัดส่วนเป้าหมาย')+'" data-n="'+sTgt.net.toFixed(2)+'" data-g="'+sTgt.gross.toFixed(2)+'" data-v="'+sTgt.vol.toFixed(2)+'" data-s="'+sTgt.shp.toFixed(2)+'"/>';
+  h += '<circle class="pt" cx="'+sx(sAct.vol)+'" cy="'+sy(sAct.net)+'" r="7.5" fill="#d97706" stroke="#fff" stroke-width="2" data-l="'+(en?'Achieved Post-Buy':'พอร์ตรวมหลังจัดจริง')+'" data-n="'+sAct.net.toFixed(2)+'" data-g="'+sAct.gross.toFixed(2)+'" data-v="'+sAct.vol.toFixed(2)+'" data-s="'+sAct.shp.toFixed(2)+'"/>';
+  h += '<text x="'+Math.min(W-135,sx(sAct.vol)+9)+'" y="'+Math.max(T+14,sy(sAct.net)-8)+'" font-size="11" font-weight="700" fill="#b45309">'+(en?'Achieved (':'หลังจัด (')+sAct.net.toFixed(2)+'%)</text>';
   svg.innerHTML=h;
   var pts=svg.querySelectorAll('.pt');
   for(var pIdx=0;pIdx<pts.length;pIdx++){
     pts[pIdx].addEventListener('mouseenter',function(ev){
       var t=ev.target, n=parseFloat(t.getAttribute('data-n')), v=parseFloat(t.getAttribute('data-v'));
-      tt.innerHTML='<b>'+t.getAttribute('data-l')+'</b><br>Net μ: '+n.toFixed(2)+'% (Gross '+t.getAttribute('data-g')+'%)<br>σ: '+v.toFixed(2)+'% | Sharpe: '+t.getAttribute('data-s')+'<br>กรอบแกว่ง 1 ปี: '+(n-v).toFixed(1)+'% ถึง +'+(n+v).toFixed(1)+'%';
+      tt.innerHTML='<b>'+t.getAttribute('data-l')+'</b><br>Net μ: '+n.toFixed(2)+'% (Gross '+t.getAttribute('data-g')+'%)<br>σ: '+v.toFixed(2)+'% | Sharpe: '+t.getAttribute('data-s')+'<br>'+(isEN()?'1Y Normal Band: ':'กรอบแกว่ง 1 ปี: ')+(n-v).toFixed(1)+'% ~ +'+(n+v).toFixed(1)+'%';
       tt.style.display='block';
       var r=svg.getBoundingClientRect();
-      tt.style.left=Math.min(r.width-245,Math.max(8,ev.clientX-r.left+12))+'px';
+      tt.style.left=Math.min(r.width-250,Math.max(8,ev.clientX-r.left+12))+'px';
       tt.style.top=Math.max(8,ev.clientY-r.top-65)+'px';
     });
     pts[pIdx].addEventListener('mouseleave',function(){ tt.style.display='none'; });
@@ -968,11 +1193,12 @@ function drawChart(f,p,sEx,sAct,sTgt){
 
 function getSer(){
   var sw=[],lk=[]; for(var i=0;i<N;i++){ sw.push(nv('sw_'+i)); lk.push(nv('lk_'+i)); }
-  return {bucket:st.bucket,mode:st.mode,lb:st.lb,en:st.en,pin:st.pin,w:st.w,cust:st.cust,inc:nv('inc'),age:nv('age'),ded:nv('ded'),pvd:nv('pvd'),bud:nv('bud'),prio:el('prioMode').value,div:el('divPref').value,allowSw:el('allowSwitch').checked,sw:sw,lk:lk};
+  return {ver:32,lang:st.lang,bucket:st.bucket,mode:st.mode,lb:st.lb,en:st.en,pin:st.pin,w:st.w,cust:st.cust,inc:nv('inc'),age:nv('age'),ded:nv('ded'),pvd:nv('pvd'),bud:nv('bud'),prio:el('prioMode').value,div:el('divPref').value,allowSw:el('allowSwitch').checked,sw:sw,lk:lk};
 }
 
 function applySer(d){
   if(!d) return;
+  if(d.lang==='en'||d.lang==='th') st.lang=d.lang;
   if(d.bucket) st.bucket=d.bucket; if(d.lb!==undefined) st.lb=d.lb;
   if(d.en&&d.en.length===N) st.en=d.en; if(d.pin&&d.pin.length===N) st.pin=d.pin;
   if(d.w&&d.w.length===N) st.w=d.w; if(d.cust) st.cust=d.cust;
@@ -987,39 +1213,43 @@ function applySer(d){
   for(var b=0;b<bs.length;b++) bs[b].classList.toggle('active',bs[b].getAttribute('data-b')===st.bucket);
   var lbs=document.querySelectorAll('[data-lb]');
   for(var l=0;l<lbs.length;l++) lbs[l].classList.toggle('active',parseInt(lbs[l].getAttribute('data-lb'),10)===st.lb);
+  applyStaticI18n();
   applyLookbackParams(true);
   renderSlidersDOM();
+  renderExVisibility();
   setWUI(st.w.map(function(x){return x/100;}));
-  if(d.mode){ st.mode=d.mode; el('stratDesc').innerHTML=STRAT[st.mode]||STRAT.custom; }
+  if(d.mode){ st.mode=d.mode; el('stratDesc').innerHTML=STRAT_I18N[st.lang][st.mode]||STRAT_I18N[st.lang].custom; }
 }
 
-function saveLocal(){ localStorage.setItem('thaiesg_rmf_v3_ok',JSON.stringify(getSer())); toast('✅ บันทึกพอร์ต v3 ลงเครื่องแล้ว'); }
+function saveLocal(){ localStorage.setItem('thaiesg_rmf_v32',JSON.stringify(getSer())); toast(isEN()?'✅ Saved to browser':'✅ บันทึกพอร์ต 32 หมวดลงเครื่องแล้ว'); }
 function copyShareUrl(){
-  var h='#cfg='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({bucket:st.bucket,mode:st.mode,lb:st.lb,en:st.en,w:st.w})))));
+  var h='#cfg='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({ver:32,lang:st.lang,bucket:st.bucket,mode:st.mode,lb:st.lb,en:st.en,w:st.w})))));
   var u=location.href.split('#')[Z]+h;
-  if(navigator.clipboard) navigator.clipboard.writeText(u).then(function(){toast('🔗 คัดลอกลิงก์แชร์แล้ว');}).catch(function(){location.hash=h;toast('🔗 อัปเดตลิงก์บน URL แล้ว');});
-  else { location.hash=h; toast('🔗 อัปเดตลิงก์บน URL แล้ว'); }
+  if(navigator.clipboard) navigator.clipboard.writeText(u).then(function(){toast(isEN()?'🔗 Share link copied':'🔗 คัดลอกลิงก์แชร์แล้ว');}).catch(function(){location.hash=h;toast('🔗 URL updated');});
+  else { location.hash=h; toast('🔗 URL updated'); }
 }
 function loadSaved(){
   try{
     if(location.hash.indexOf('#cfg=')===0){ applySer(JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(5))))))); recalc(); return; }
-    var s=localStorage.getItem('thaiesg_rmf_v3_ok');
+    var s=localStorage.getItem('thaiesg_rmf_v32');
     if(s){ applySer(JSON.parse(s)); recalc(); return; }
   }catch(e){}
   setMode('maxsharpe');
 }
-function exportJson(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(Array.of(JSON.stringify(getSer(),null,2)),{type:'application/json'})); a.download='thaiesg-rmf-v3.json'; a.click(); }
-function importJson(ev){ var f=ev.target.files[Z]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{applySer(JSON.parse(r.result));recalc();toast('✅ นำเข้าสำเร็จ');}catch(e){toast('❌ ไฟล์ไม่ถูกต้อง');} }; r.readAsText(f); }
+function exportJson(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(Array.of(JSON.stringify(getSer(),null,2)),{type:'application/json'})); a.download='thaiesg-rmf-v32.json'; a.click(); }
+function importJson(ev){ var f=ev.target.files[Z]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{applySer(JSON.parse(r.result));recalc();toast(isEN()?'✅ Imported':'✅ นำเข้าสำเร็จ');}catch(e){toast(isEN()?'❌ Invalid JSON':'❌ ไฟล์ไม่ถูกต้อง');} }; r.readAsText(f); }
 function downloadIcs(){
-  var txt=Array.of('BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ThaiESG RMF v3//TH','BEGIN:VEVENT','SUMMARY:ตรวจพอร์ตลดหย่อนภาษี ThaiESG / RMF / SSF (5/25 Rule)','DTSTART:20270331T020000Z','DTEND:20270331T030000Z','RRULE:FREQ=MONTHLY;INTERVAL=3','DESCRIPTION:เปิดไฟล์ ThaiESG & RMF Optimizer v3 อัปเดตมูลค่าพอร์ตและเช็กสัญญาณ Rebalance','END:VEVENT','END:VCALENDAR').join('\r\n');
-  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(Array.of(txt),{type:'text/calendar;charset=utf-8'})); a.download='rebalance-check-v3.ics'; a.click();
+  var sm = isEN() ? 'ThaiESG / RMF / SSF Portfolio Rebalance Check (5/25 Rule)' : 'ตรวจพอร์ตลดหย่อนภาษี ThaiESG / RMF / SSF (5/25 Rule)';
+  var ds = isEN() ? 'Open ThaiESG & RMF Optimizer v3.2 to update NAVs across 32 classes and review 5/25 rebalance drift.' : 'เปิดไฟล์ ThaiESG & RMF Optimizer v3.2 อัปเดตมูลค่าพอร์ตและเช็กสัญญาณ Rebalance';
+  var txt=Array.of('BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ThaiESG RMF v3.2//EN','BEGIN:VEVENT','SUMMARY:'+sm,'DTSTART:20270331T020000Z','DTEND:20270331T030000Z','RRULE:FREQ=MONTHLY;INTERVAL=3','DESCRIPTION:'+ds,'END:VEVENT','END:VCALENDAR').join('\r\n');
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(Array.of(txt),{type:'text/calendar;charset=utf-8'})); a.download='rebalance-check.ics'; a.click();
 }
 
 try {
   initUI();
 } catch (err) {
   el('errBox').style.display = 'block';
-  el('errBox').textContent = 'เกิดข้อผิดพลาดขณะเริ่มระบบ: ' + err.message;
+  el('errBox').textContent = 'Startup Error: ' + err.message;
 }
 </script>
 </body>
