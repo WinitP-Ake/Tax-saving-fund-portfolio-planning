@@ -1,48 +1,45 @@
-# ThaiESG, RMF & SSF Portfolio Optimizer
+# ThaiESG, RMF & SSF Portfolio Optimizer (v3.3 — Bilingual TH / EN)
 
-A privacy-first, zero-dependency interactive web dashboard for optimizing Thai tax-deductible investment portfolios (**ThaiESG**, **RMF**, and legacy **SSF / PVD**). Built as a self-contained single-file HTML application, all tax and quantitative calculations run 100% locally in the browser with zero server calls.
+A privacy-first, zero-dependency quantitative web application for optimizing Thai tax-deductible investment portfolios (**ThaiESG**, **RMF**, and legacy **SSF / PVD**). Built as a self-contained single-file `index.html` dashboard, all tax calculations and quadratic programming solvers run 100% client-side in the browser with zero server calls.
 
-## Key Features
+## Highlights & Core Features
 
+- **Bilingual Interface (`TH` / `EN`):** Instant live toggle between Thai (B.E. calendar) and English (C.E. calendar), or launch directly in English via `?lang=en`.
 - **Thai Tax Quota & Progressive Bracket Engine (Tax Year 2026 / B.E. 2569):**
-  - Automatically computes remaining deduction caps across **ThaiESG** (30% of assessable income up to 300,000 THB; 5-year lock-up) and **RMF** (30% up to 500,000 THB combined with PVD, GPF, and pension insurance).
+  - Computes remaining deduction caps across **ThaiESG** (30% of assessable income up to 300,000 THB; 5-year lock-up) and **RMF** (30% up to 500,000 THB combined with PVD, GPF, and pension insurance).
   - Calculates exact marginal and effective tax refunds across Thai progressive income tax brackets (0%–35%).
-  - Supports flexible bucket modes (**ThaiESG + RMF**, **ThaiESG Only**, or **RMF Only**) and limited-budget prioritization (**Max Sharpe** vs. **Fastest Liquidity Unlock by Age**).
-- **19 Tax-Eligible Asset Classes Across 4 Categories:**
-  - **Fixed Income:** Thai Sustainability Bonds (ESG) and Global Aggregate Bonds.
-  - **Core & Regional Equities:** Thai Passive ESG/SET, Global (MSCI ACWI), US (S&P 500, NASDAQ-100), Pan-Europe, Eurozone, Japan, Asia ex-Japan, EM ex-China, China, and India/Vietnam.
-  - **Thematic & Sector Funds:** AI/Semiconductors/Cybersecurity, Healthcare & Biotech, Clean Energy & Global ESG, and Global REITs & Infrastructure.
-  - **Tax-Saving Commodities:** Physical Gold (RMF/SSF) and Precious Metals & Mining (RMF).
-- **Institutional Portfolio Optimization (7 Modes):**
-  - **Markowitz Efficient Frontier:** In-browser Quadratic Programming (Frank-Wolfe simplex solver) for **Global Minimum Variance (GMV)**, **Maximum Sharpe Ratio**, **Balanced Growth**, and **Aggressive Growth**.
-  - **Risk Parity (Equal Risk Contribution):** Volatility- and correlation-driven solver equalizing risk contribution across active assets without relying on return forecasts.
-  - **Goal Solvers & Cross-Category Sliders:** Solve directly for a **Target Net Return** or **Target Volatility**, or adjust weights manually across categories with per-asset weight pinning.
-- **Multi-Horizon Lookback & Shrinkage:**
-  - Switch between **1Y, 3Y, 5Y, and 10Y** historical/equilibrium parameter sets, toggle **30% Equilibrium Shrinkage** to mitigate estimation error, and compare **FX Unhedged vs. Hedged** assumptions.
-- **Holistic Rebalancing & Institutional Drift Alerts:**
-  - Separates existing holdings into **Switchable Tax Buckets** (legacy SSF / PVD plans that can be rebalanced tax-free) and **Locked Holdings** (existing RMF / ThaiESG).
-  - Flags portfolio drift using institutional **5/25 Rule** bands, fixed **±5% Absolute Bands**, or custom thresholds.
-- **Net-of-Fee Analytics & Actionable Shopping List:**
-  - Decomposes **Gross Expected Return** into **TER Fee Drag**, **10% Dividend Withholding Tax**, and **Net Expected Return**, plus cumulative 5-year fee estimates.
-  - Generates fund-level buy orders tailored to **Lowest-TER E-Class channels**, **Single-Broker / Open-Architecture platforms** (Finnomena, InnovestX, Streaming Fund+, Dime!, K PLUS, SCB EASY, Bualuang, Krungsri), or **Custom Fund** inputs.
-- **Portable & Shareable:**
-  - Save state to `localStorage`, share portfolio allocations via encoded URL hashes, export/import `.json` snapshots, and download `.ics` calendar reminders for quarterly rebalancing.
+  - Supports **ThaiESG + RMF**, **ThaiESG Only**, or **RMF Only** modes, plus limited-budget prioritization (**Max Sharpe** vs. **Fastest Liquidity Unlock by Age**).
+- **32 Granular Tax-Eligible Asset Classes:**
+  - **Money Market & Fixed Income (3):** Thai Money Market, Thai ESG & Sovereign Bonds, Global Aggregate Bonds.
+  - **Core, Country & Share-Class Equities (21):** Thai Large-Cap (SETESG/SET50), Thai High-Dividend, Thai Mid-Small Cap, Global Core (MSCI ACWI), Global Quality/Dividend, US S&P 500, US NASDAQ-100, US Small-Mid Cap, Pan-Europe (STOXX 600), Eurozone (EURO STOXX 50), Japan, Asia ex-Japan, ASEAN/Indonesia, Broad EM, EM ex-China, **China A-Shares (CSI 300)**, **China H-Shares (HSCEI)**, **All-China & China Tech**, **India**, **Vietnam**, and **South Korea**.
+  - **Thematic, Sector & REITs (6):** Semiconductors, AI/Cloud/Cybersecurity, Healthcare & Biotech, Clean Energy & Climate, Thai/Asian REITs, and Global REITs & Infrastructure.
+  - **Tax-Saving Commodities (2):** Physical Gold (RMF/SSF) and Precious Metals & Mining (RMF).
+- **Mixed / Multi-Asset Fund Look-Through Engine:**
+  - Enter existing **Conservative (25/75)**, **Balanced Thai (50/50)**, **Aggressive Thai (75/25)**, **Global Multi-Asset**, or **Custom Target-Date / PVD Mixed Plans** (with editable underlying weights). Holdings are automatically decomposed into core asset classes before optimization and drift checks.
+- **7 Institutional Optimization Modes & Cross-Category Controls:**
+  - **Markowitz Efficient Frontier** (Frank-Wolfe simplex QP solver): **Global Minimum Variance (GMV)**, **Maximum Sharpe Ratio**, **Balanced Growth**, and **Aggressive Growth**.
+  - **Risk Parity (Equal Risk Contribution):** Equalizes risk contribution across enabled assets without relying on return forecasts.
+  - **Goal Solvers & Cross-Category Sliders:** Solve for a **Target Net Return** or **Target Volatility**, drag category-level or asset-level sliders freely across groups, and pin individual asset weights (`🔒`).
+- **Multi-Horizon Lookback & Interactive Correlation Matrix:**
+  - Switch between **1Y, 3Y, 5Y, and 10Y** historical/equilibrium datasets with optional **30% Equilibrium Shrinkage** and **FX Unhedged / Hedged** modes.
+  - Inspect pairwise diversification via a color-coded **Correlation Matrix Heatmap** (filterable between Active/Held assets and all 32 classes) with average pairwise correlation metrics.
+- **Tax-Free SSF/PVD Rebalancing, 5/25 Drift Alerts & Net-of-Fee Shopping List:**
+  - Separates existing holdings into **Switchable Buckets** (legacy SSF / PVD) vs. **Locked Holdings** (RMF / ThaiESG) and flags drift using institutional **5/25 Rule** bands.
+  - Decomposes **Gross Return** into **TER Fee Drag**, **10% Dividend WHT**, and **Net Return**, generating fund-level buy orders across **Direct AMC E-Class**, **Single-Broker platforms** (Finnomena, InnovestX, Streaming Fund+, Dime!, K PLUS, SCB EASY, Bualuang, Krungsri), or **Custom Funds**.
 
-## Quick Start
+## Quick Start & Deployment
 
 ### Run Locally
-1. Download `thaiesg-rmf-v3.html` (or clone this repository).
-2. Double-click the HTML file to open it in any modern browser (Chrome, Safari, Firefox, Edge). No build step, Node.js, or internet backend required.
+Clone the repository and open `index.html` in any modern web browser. No build step or dependencies required.
 
-### Deploy for Free (GitHub Pages)
-1. Rename `thaiesg-rmf-v3.html` to `index.html` and push it to your GitHub repository.
-2. Go to **Settings -> Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` (root `/`), and click **Save**.
-4. Your live interactive dashboard will be published at `https://<your-username>.github.io/<repo-name>/`.
+### Deploy on Vercel / GitHub Pages
+1. Ensure the main dashboard file at the repository root is named **`index.html`** (lowercase).
+2. **Vercel:** Import the GitHub repository into Vercel with **Framework Preset** set to `Other` and leave Build Command / Output Directory empty.
+3. **GitHub Pages:** Go to **Settings -> Pages**, select **Deploy from a branch** (`main` / root `/`), and save.
 
 ## Disclaimer
 
-This tool is provided strictly for educational, quantitative modeling, and personal tax-planning simulation purposes. It does not constitute financial, investment, or tax advice. Past performance and modeled expected returns do not guarantee future results—please verify fund prospectuses, cut-off times, and Revenue Department regulations before investing.
+This project is strictly for educational, quantitative modeling, and personal tax-planning simulation purposes and does not constitute financial, investment, or tax advice. Please verify fund prospectuses, cut-off times, and Revenue Department rules before investing.
 
 ## License
 
